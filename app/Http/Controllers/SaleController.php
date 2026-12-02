@@ -311,7 +311,9 @@ class SaleController extends Controller
         ]);
 
         try {
-            DB::transaction(function () use ($request, $sale) {
+            $shouldSendPaidEmail = false;
+
+            DB::transaction(function () use ($request, $sale, &$shouldSendPaidEmail) {
                 // 1. Kembalikan stok item lama
                 foreach ($sale->saleDetails as $oldDetail) {
                     $product = Product::find($oldDetail->product_id);
@@ -433,27 +435,28 @@ class SaleController extends Controller
 
                 $sale->update($saleUpdateData);
 
-                // Kirim email jika status diubah menjadi Lunas dan Selesai
+                // Tandai untuk kirim email SETELAH transaksi DB commit
                 if (
                     isset($saleUpdateData['payment_status']) && $saleUpdateData['payment_status'] === 'success' &&
                     isset($saleUpdateData['order_status']) && $saleUpdateData['order_status'] === 'selesai'
                 ) {
-                    // Pastikan email tidak dikirim berulang kali jika statusnya memang sudah Lunas & Selesai dari awal
                     if ($oldPaymentStatus !== 'success' || $oldOrderStatus !== 'selesai') {
-                        if ($sale->customer && $sale->customer->email) {
-                            try {
-                                \Illuminate\Support\Facades\Mail::to($sale->customer->email)->send(new \App\Mail\OrderInvoiceMail($sale));
-                            } catch (\Exception $e) {
-                                \Illuminate\Support\Facades\Log::error('Gagal mengirim email invoice via edit: ' . $e->getMessage());
-                            }
-                        }
+                        $shouldSendPaidEmail = true;
                     }
                 }
             });
 
+            if ($shouldSendPaidEmail) {
+                $mailError = $this->sendPaidInvoiceEmail($sale, 'edit');
+                if ($mailError !== null) {
+                    return redirect()->route('sales.index')->with('success', 'Transaksi berhasil diperbarui, namun email invoice gagal dikirim: ' . $mailError);
+                }
+            }
+
             return redirect()->route('sales.index')->with('success', 'Transaksi berhasil diperbarui.');
 
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Gagal update penjualan #' . $sale->id . ': ' . $e->getMessage());
             return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage())->withInput();
         }
     }
@@ -678,20 +681,38 @@ class SaleController extends Controller
                     'payment_status' => 'success',
                     'order_status' => 'diproses'
                 ]);
-
-                // Send Email Invoice Lunas
-                if ($sale->customer && $sale->customer->email) {
-                    try {
-                        \Illuminate\Support\Facades\Mail::to($sale->customer->email)->send(new \App\Mail\OrderInvoiceMail($sale));
-                    } catch (\Exception $e) {
-                        \Illuminate\Support\Facades\Log::error('Gagal mengirim email invoice lunas: ' . $e->getMessage());
-                    }
-                }
             });
+
+            $mailError = $this->sendPaidInvoiceEmail($sale, 'markAsPaid');
+            if ($mailError !== null) {
+                return back()->with('success', 'Pembayaran berhasil dikonfirmasi (Lunas), namun gagal mengirim email invoice: ' . $mailError);
+            }
 
             return back()->with('success', 'Pembayaran berhasil dikonfirmasi (Lunas), stok telah dikurangi, dan Invoice telah dikirim ke email pelanggan.');
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Gagal memproses pembayaran #' . $sale->id . ': ' . $e->getMessage());
             return back()->with('error', 'Gagal memproses pembayaran: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Send invoice email after the database transaction has committed so SMTP/PDF
+     * latency cannot hold open or drop the MySQL connection.
+     */
+    private function sendPaidInvoiceEmail(Sale $sale, string $context): ?string
+    {
+        $sale->load(['customer', 'saleDetails.product.category']);
+
+        if (!$sale->customer || !$sale->customer->email) {
+            return null;
+        }
+
+        try {
+            \Illuminate\Support\Facades\Mail::to($sale->customer->email)->send(new \App\Mail\OrderInvoiceMail($sale));
+            return null;
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error("Gagal mengirim email invoice ({$context}) untuk Sale #{$sale->id}: " . $e->getMessage());
+            return $e->getMessage();
         }
     }
 
@@ -700,17 +721,18 @@ class SaleController extends Controller
      */
     public function resendInvoice(Sale $sale)
     {
+        $sale->load(['customer', 'saleDetails.product.category']);
+
         if (!$sale->customer || !$sale->customer->email) {
             return back()->with('error', 'Pelanggan ini tidak memiliki alamat email yang valid.');
         }
 
-        try {
-            \Illuminate\Support\Facades\Mail::to($sale->customer->email)->send(new \App\Mail\OrderInvoiceMail($sale));
-            return back()->with('success', 'Invoice berhasil dikirim ulang ke email pelanggan (' . $sale->customer->email . ').');
-        } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Gagal mengirim ulang email invoice: ' . $e->getMessage());
-            return back()->with('error', 'Gagal mengirim ulang invoice: ' . $e->getMessage());
+        $mailError = $this->sendPaidInvoiceEmail($sale, 'resend');
+        if ($mailError !== null) {
+            return back()->with('error', 'Gagal mengirim ulang invoice: ' . $mailError);
         }
+
+        return back()->with('success', 'Invoice berhasil dikirim ulang ke email pelanggan (' . $sale->customer->email . ').');
     }
 
     /**
