@@ -172,6 +172,7 @@
                         <li><a href="{{ route('katalog.index') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">Katalog Produk</a></li>
                         <li><a href="{{ route('rakit-pc') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">Rakit PC</a></li>
                         <li><a href="{{ route('jasa-website') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">Jasa Website</a></li>
+                        <li><a href="{{ route('laundry-sepatu') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">Laundry Sepatu</a></li>
                         <li><a href="{{ route('blog.index') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">Blog & Panduan</a></li>
                         <li><a href="{{ route('tentang-kami') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">Tentang Kami</a></li>
                         <li><a href="{{ route('faq') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">FAQ & Bantuan</a></li>
@@ -204,6 +205,10 @@
                         <div class="flex items-center justify-center h-10 hover:opacity-80 transition-opacity">
                             <img src="{{ asset('images/logo-bintang-v2.webp') }}" alt="Logo Mitra Limbah Elektronik Bintang" width="80" height="32" class="max-h-8 max-w-[80px] object-contain mix-blend-multiply" loading="lazy" decoding="async">
                         </div>
+                        <!-- LKClean Shoes Laundry -->
+                        <a href="{{ route('laundry-sepatu') }}" class="flex items-center justify-center h-10 hover:opacity-80 transition-opacity" title="LKClean Shoes Laundry">
+                            <img src="{{ asset('images/lkclean/logo-lkclean-sm.webp') }}" alt="Logo LKClean Shoes Laundry" width="32" height="32" class="max-h-8 max-w-[80px] object-contain mix-blend-multiply" loading="lazy" decoding="async">
+                        </a>
                     </div>
                 </div>
 

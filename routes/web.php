@@ -126,6 +126,8 @@ Route::get('/jasa-website', [PageController::class, 'jasaWebsite'])->name('jasa-
 Route::get('/wifi-voucher', [PageController::class, 'wifiVoucher'])->name('wifi-voucher');
 Route::view('/jasa-furniture', 'pages.jasa-furniture')->name('jasa-furniture');
 Route::view('/martabak-jawara', 'pages.martabak-jawara')->name('martabak-jawara');
+Route::view('/laundry-sepatu', 'pages.laundry-sepatu')->name('laundry-sepatu');
+Route::redirect('/lkclean', '/laundry-sepatu', 301);
 Route::view('/layanan/limbah-elektronik', 'pages.limbah-elektronik')->name('limbah-elektronik');
 Route::redirect('/bintang-scrap', '/layanan/limbah-elektronik', 301);
 Route::get('/service-pc', [PageController::class, 'servicePc'])->name('service-pc');
@@ -140,6 +142,80 @@ Route::get('/api/list-rentals', [PageController::class, 'listRentals']);
 // Blog Public Routes
 Route::get('/blog', [App\Http\Controllers\PublicBlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [App\Http\Controllers\PublicBlogController::class, 'show'])->name('blog.show');
+
+// Dynamic XML Sitemap (sesuai referensi di public/robots.txt)
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        ['loc' => route('home'), 'changefreq' => 'daily', 'priority' => '1.0'],
+        ['loc' => route('katalog.index'), 'changefreq' => 'daily', 'priority' => '0.9'],
+        ['loc' => route('laundry-sepatu'), 'changefreq' => 'weekly', 'priority' => '0.9'],
+        ['loc' => route('service-pc'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['loc' => route('rakit-pc'), 'changefreq' => 'weekly', 'priority' => '0.8'],
+        ['loc' => route('jasa-website'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['loc' => route('sewa-laptop'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['loc' => route('wifi-voucher'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['loc' => route('jasa-furniture'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['loc' => route('martabak-jawara'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['loc' => route('limbah-elektronik'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['loc' => route('blog.index'), 'changefreq' => 'weekly', 'priority' => '0.8'],
+        ['loc' => route('tentang-kami'), 'changefreq' => 'monthly', 'priority' => '0.6'],
+        ['loc' => route('faq'), 'changefreq' => 'monthly', 'priority' => '0.6'],
+    ];
+
+    try {
+        $posts = \App\Models\Post::where('is_published', true)
+            ->select(['slug', 'updated_at'])
+            ->latest('updated_at')
+            ->get();
+
+        foreach ($posts as $post) {
+            $urls[] = [
+                'loc' => route('blog.show', $post->slug),
+                'lastmod' => optional($post->updated_at)->toAtomString(),
+                'changefreq' => 'monthly',
+                'priority' => '0.7',
+            ];
+        }
+    } catch (\Throwable $e) {
+        // Lewati entri dinamis jika database tidak tersedia
+    }
+
+    try {
+        $products = \App\Models\Product::where('stock', '>', 0)
+            ->where('status', '!=', 'sold')
+            ->select(['id', 'updated_at'])
+            ->latest('updated_at')
+            ->limit(200)
+            ->get();
+
+        foreach ($products as $product) {
+            $urls[] = [
+                'loc' => route('katalog.show', $product->id),
+                'lastmod' => optional($product->updated_at)->toAtomString(),
+                'changefreq' => 'weekly',
+                'priority' => '0.7',
+            ];
+        }
+    } catch (\Throwable $e) {
+        // Lewati entri dinamis jika database tidak tersedia
+    }
+
+    $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+    $xml .= "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+    foreach ($urls as $item) {
+        $xml .= "    <url>\n";
+        $xml .= '        <loc>' . htmlspecialchars($item['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</loc>\n";
+        if (!empty($item['lastmod'])) {
+            $xml .= '        <lastmod>' . htmlspecialchars($item['lastmod'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</lastmod>\n";
+        }
+        $xml .= '        <changefreq>' . $item['changefreq'] . "</changefreq>\n";
+        $xml .= '        <priority>' . $item['priority'] . "</priority>\n";
+        $xml .= "    </url>\n";
+    }
+    $xml .= '</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth'])
