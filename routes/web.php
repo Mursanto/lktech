@@ -95,6 +95,49 @@ Route::get('/run-performance-optimize', function() {
     }
 });
 
+// Link cepat untuk membersihkan View & Laravel Cache langsung dari browser
+Route::get('/view-clear', function () {
+    $commands = [
+        'view:clear'   => 'Compiled Views',
+        'route:clear'  => 'Route Cache',
+        'config:clear' => 'Config Cache',
+        'cache:clear'  => 'Application Cache',
+    ];
+    $results = [];
+    $errors = [];
+
+    foreach ($commands as $cmd => $label) {
+        try {
+            \Illuminate\Support\Facades\Artisan::call($cmd);
+            $out = trim(\Illuminate\Support\Facades\Artisan::output());
+            $results[$label] = $out !== '' ? $out : 'OK';
+        } catch (\Throwable $e) {
+            $errors[$label] = $e->getMessage();
+        }
+    }
+
+    $html = "<div style='font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif; max-width:640px; margin:36px auto; padding:24px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; box-shadow:0 10px 25px -5px rgba(0,0,0,0.06);'>";
+    $html .= "<h2 style='color:#003b8e; margin:0 0 6px; font-size:20px;'>View &amp; Cache Berhasil Dibersihkan</h2>";
+    $html .= "<p style='color:#64748b; margin:0 0 18px; font-size:13px;'>Tampilan Blade, route, dan konfigurasi terbaru siap dimuat.</p>";
+    $html .= "<div style='background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; font-size:13px; line-height:1.7;'>";
+
+    foreach ($results as $label => $out) {
+        $html .= "<div><strong style='color:#16a34a;'>[OK] " . htmlspecialchars($label) . ":</strong> " . htmlspecialchars($out) . "</div>";
+    }
+    foreach ($errors as $label => $err) {
+        $html .= "<div><strong style='color:#dc2626;'>[ERROR] " . htmlspecialchars($label) . ":</strong> " . htmlspecialchars($err) . "</div>";
+    }
+
+    $html .= "</div><div style='margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;'>";
+    $html .= "<a href='/laundry-sepatu' style='background:#0891b2; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:13px;'>Buka LKClean (/laundry-sepatu)</a>";
+    $html .= "<a href='/' style='background:#003b8e; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:13px;'>Buka Beranda</a>";
+    $html .= "</div></div>";
+
+    return response($html, empty($errors) ? 200 : 500);
+})->name('view-clear');
+
+Route::redirect('/clear-cache', '/view-clear', 302);
+
 Route::get('/', [App\Http\Controllers\PublicCatalogController::class, 'index'])->name('home');
 Route::get('/katalog', [App\Http\Controllers\PublicCatalogController::class, 'katalog'])->name('katalog.index');
 Route::post('/katalog/contact', [App\Http\Controllers\PublicCatalogController::class, 'contact'])->name('katalog.contact');
