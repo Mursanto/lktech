@@ -4,6 +4,50 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $post->title }} - Blog LKTech</title>
+    @php
+        $postDesc = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($post->content ?? $post->title))), 155);
+        $postImg = $post->thumbnail ? $post->display_thumbnail : asset('images/LKtech.webp');
+        $postUrl = route('blog.show', $post->slug);
+        $postPub = optional($post->published_at ?? $post->created_at)->toAtomString();
+        $postMod = optional($post->updated_at ?? $post->created_at)->toAtomString();
+        $postSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'BlogPosting',
+                    'headline' => $post->title,
+                    'description' => $postDesc,
+                    'image' => $postImg,
+                    'datePublished' => $postPub,
+                    'dateModified' => $postMod,
+                    'author' => ['@type' => 'Organization', 'name' => 'LKTech Indonesia'],
+                    'publisher' => [
+                        '@type' => 'Organization',
+                        'name' => 'LKTech Indonesia',
+                        'logo' => ['@type' => 'ImageObject', 'url' => asset('images/LKtech-sm.webp')],
+                    ],
+                    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $postUrl],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => route('blog.index')],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $post->title, 'item' => $postUrl],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <x-seo-meta
+        :title="$post->title . ' - Blog LKTech'"
+        :description="$postDesc"
+        :keywords="$post->title . ', panduan IT, tips laptop LKTech, blog LKTech Bogor'"
+        type="article"
+        :image="$postImg"
+        :canonical="$postUrl"
+        :schema="$postSchema"
+    />
     
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">

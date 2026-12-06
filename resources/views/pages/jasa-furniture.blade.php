@@ -3,8 +3,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jasa Furniture - Interior S2 Bandar Lampung | LKTech</title>
-    <meta name="description" content="Interior S2 Bandar Lampung - Jasa furniture custom berkualitas tinggi. Kitchen Set, Kamar Set, Backdrop TV. Hubungi 085366114312. Jl. Terusan Pulau Singkep, Saba Balau, Sukabumi, Bandar Lampung.">
+    <title>Jasa Furniture Custom – Interior S2 Bandar Lampung | Mitra LKTech</title>
+    <x-seo-meta
+        title="Jasa Furniture Custom Berkualitas – Interior S2 Bandar Lampung | LKTech"
+        description="Interior S2 Bandar Lampung (Mitra LKTech) – Jasa pembuatan furniture custom berkualitas tinggi: Kitchen Set, Kamar Set, Backdrop TV, meja kerja &amp; lemari. Hubungi 0853-6611-4312."
+        keywords="jasa furniture bandar lampung, interior s2 lampung, kitchen set custom lampung, backdrop tv lampung, lemari custom lampung, mitra LKTech furniture"
+        serviceName="Jasa Furniture Custom – Interior S2"
+        area="Bandar Lampung, Lampung"
+        phone="+6285366114312"
+        :image="asset('images/logo-furniture.webp')"
+        :canonical="route('jasa-furniture')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Jasa Furniture', 'url' => route('jasa-furniture')]]"
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

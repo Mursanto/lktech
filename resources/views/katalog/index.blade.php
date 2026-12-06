@@ -3,7 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Semua Katalog - LKTech TN SEREAL</title>
+    <title>Semua Katalog Laptop &amp; Komputer - LKTech TN SEREAL</title>
+    <x-seo-meta
+        title="Katalog Laptop Bekas Berkualitas, Software &amp; Aksesoris | LKTech"
+        description="Jelajahi katalog lengkap laptop bekas berkualitas premium (ThinkPad, EliteBook, Latitude, ASUS), lisensi software, komponen &amp; aksesoris bergaransi di LKTech Bogor."
+        keywords="katalog laptop bekas bogor, jual thinkpad bogor, jual laptop second berkualitas, harga laptop bekas bogor, sparepart laptop LKTech"
+        schemaType="CollectionPage"
+        serviceName="Katalog Produk LKTech Indonesia"
+        :canonical="route('katalog.index')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Katalog Produk', 'url' => route('katalog.index')]]"
+    />
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

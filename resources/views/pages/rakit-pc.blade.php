@@ -3,7 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jasa Rakit PC - LKTech TN SEREAL</title>
+    <title>Jasa Rakit PC Custom Gaming, Office &amp; Editing Bogor | LKTech</title>
+    <x-seo-meta
+        title="Jasa Rakit PC Custom Berkualitas di Bogor | LKTech Indonesia"
+        description="Jasa rakit PC custom sesuai budget untuk gaming, desain grafis, editing video, dan kebutuhan kantor di Bogor. Konsultasi gratis, kabel manajemen rapi &amp; bergaransi."
+        keywords="rakit pc bogor, jasa rakit pc custom, rakit komputer gaming bogor, pc editing bogor, pc kantor murah, LKTech rakit pc"
+        serviceName="Jasa Rakit PC Custom LKTech"
+        :canonical="route('rakit-pc')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Rakit PC Custom', 'url' => route('rakit-pc')]]"
+    />
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

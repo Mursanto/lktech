@@ -3,13 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bintang – Jual Beli Limbah Elektronik & Scrap PC/Laptop | LKTech Indonesia</title>
-    <meta name="description" content="Bintang Scrap – Layanan jual beli limbah elektronik, scrap PC/Laptop, motherboard bekas, PCB, RAM, CPU rusak, casing server bekas dan baterai. Mitra resmi LKTech Indonesia, Tanah Sereal Bogor.">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Bintang – Jual Beli Limbah Elektronik & Scrap PC/Laptop">
-    <meta property="og:description" content="Layanan jual beli limbah elektronik terpercaya, mitra resmi LKTech Indonesia.">
-    <meta property="og:type" content="website">
+    <title>Bintang – Jual Beli Limbah Elektronik &amp; Scrap PC/Laptop | LKTech</title>
+    <x-seo-meta
+        title="Bintang – Jual Beli Limbah Elektronik &amp; Scrap PC/Laptop | Mitra LKTech"
+        description="Bintang Scrap (Mitra resmi LKTech Tanah Sereal Bogor) – Layanan jual beli limbah elektronik, scrap PC/Laptop, motherboard bekas, PCB, RAM, CPU rusak, casing server &amp; baterai."
+        keywords="jual limbah elektronik bogor, pengepul e-waste bogor, jual scrap pc laptop bekas, jual motherboard pcb rusak, bintang scrap LKTech"
+        serviceName="Bintang Scrap – Limbah Elektronik"
+        :image="asset('images/logo-bintang-v2.webp')"
+        :canonical="route('limbah-elektronik')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Limbah Elektronik', 'url' => route('limbah-elektronik')]]"
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

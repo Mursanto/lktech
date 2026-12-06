@@ -3,7 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jasa Pembuatan Website - LKTech TN SEREAL</title>
+    <title>Jasa Pembuatan Website Profesional UMKM &amp; Perusahaan | LKTech</title>
+    <x-seo-meta
+        title="Jasa Pembuatan Website Modern, Toko Online &amp; Sistem Custom | LKTech"
+        description="Jasa pembuatan website profesional, responsif, SEO-friendly untuk company profile, UMKM, toko online, dan sistem aplikasi custom. Termasuk domain, SSL &amp; support."
+        keywords="jasa pembuatan website bogor, jasa website umkm, buat toko online profesional, jasa web company profile, sistem informasi custom, LKTech website"
+        serviceName="Jasa Pembuatan Website LKTech Indonesia"
+        :canonical="route('jasa-website')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Jasa Pembuatan Website', 'url' => route('jasa-website')]]"
+    />
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

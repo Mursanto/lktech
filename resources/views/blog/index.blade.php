@@ -3,7 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Blog & Panduan - LKTech TN SEREAL</title>
+    <title>Blog &amp; Panduan IT - LKTech TN SEREAL</title>
+    <x-seo-meta
+        title="Blog &amp; Panduan Teknologi IT – LKTech Indonesia"
+        description="Artikel, tips merawat laptop, panduan memilih laptop bekas berkualitas, dan wawasan teknologi terbaru dari tim teknisi LKTech Bogor."
+        keywords="blog it bogor, tips memilih laptop bekas, panduan perawatan laptop, artikel teknologi LKTech"
+        schemaType="Blog"
+        serviceName="Blog & Panduan IT LKTech"
+        :canonical="route('blog.index')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Blog & Panduan', 'url' => route('blog.index')]]"
+    />
     
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">

@@ -9,21 +9,70 @@
     <meta name="description" content="LKTech TN SEREAL — Jual laptop bekas berkualitas premium dengan garansi software lifetime. Tersedia servis laptop, rakit PC, jasa website, dan WiFi voucher di Bogor.">
     <meta name="keywords" content="laptop bekas bogor, laptop second berkualitas, servis laptop bogor, rakit PC bogor, LKTech, jual laptop murah">
     <meta name="author" content="LKTech TN SEREAL">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ url('/') }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:site_name" content="LKTech Indonesia">
     <meta property="og:title" content="{{ $settings->nama_toko ?? 'LKTech TN SEREAL' }} — Laptop Bekas Premium Bogor">
-    <meta property="og:description" content="Laptop bekas berkualitas dengan garansi software lifetime. Servis, rakit PC, jasa website di Bogor.">
-    <meta property="og:image" content="{{ asset('images/LKtech.png') }}">
+    <meta property="og:description" content="Laptop bekas berkualitas dengan garansi software lifetime. Servis, rakit PC, jasa website, laundry sepatu LKClean, &amp; solusi IT Hijas Indonesia.">
+    <meta property="og:image" content="{{ asset('images/LKtech.webp') }}">
     <meta property="og:locale" content="id_ID">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $settings->nama_toko ?? 'LKTech TN SEREAL' }} — Laptop Bekas Premium">
     <meta name="twitter:description" content="Laptop bekas berkualitas dengan garansi software lifetime di Bogor.">
-    <meta name="twitter:image" content="{{ asset('images/LKtech.png') }}">
+    <meta name="twitter:image" content="{{ asset('images/LKtech.webp') }}">
+
+    @php
+        $homeSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'ComputerStore',
+                    '@id' => url('/') . '#store',
+                    'name' => $settings->nama_toko ?? 'LKTech TN SEREAL — LKTech Indonesia',
+                    'description' => 'Toko laptop bekas berkualitas bergaransi software lifetime di Bogor, menyediakan service PC & laptop, rakit PC custom, sewa laptop, jasa website, WiFi Starlink, serta layanan mitra LKTech.',
+                    'url' => url('/'),
+                    'logo' => asset('images/LKtech-sm.webp'),
+                    'image' => asset('images/LKtech.webp'),
+                    'telephone' => '+628567354046',
+                    'email' => 'sales@lktech.online',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => 'Villa Mutiara 1 Sektor 2 BLOK i-18 No. 03, Mekarwangi',
+                        'addressLocality' => 'Tanah Sereal, Kota Bogor',
+                        'addressRegion' => 'Jawa Barat',
+                        'postalCode' => '16168',
+                        'addressCountry' => 'ID',
+                    ],
+                    'openingHoursSpecification' => [
+                        [
+                            '@type' => 'OpeningHoursSpecification',
+                            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                            'opens' => '09:00',
+                            'closes' => '17:00',
+                        ],
+                    ],
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => url('/') . '#website',
+                    'url' => url('/'),
+                    'name' => 'LKTech Indonesia',
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => url('/katalog') . '?search={search_term_string}',
+                        'query-input' => 'required name=search_term_string',
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($homeSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/LKtech-sm.webp') }}">
@@ -155,6 +204,7 @@
         .service-card:nth-child(4) { animation-delay: 1.2s; }
         .service-card:nth-child(5) { animation-delay: 1.6s; }
         .service-card:nth-child(6) { animation-delay: 2.0s; }
+        .service-card:nth-child(7) { animation-delay: 2.4s; }
 
         .service-card:hover {
           animation-play-state: paused;
@@ -259,13 +309,16 @@
           }
 
           .hero-buttons {
-            gap: 8px !important;
+            display: grid !important;
+            grid-template-columns: 1.25fr 1fr 0.85fr !important;
+            gap: 6px !important;
             margin-bottom: 10px !important;
           }
 
           .hero-buttons .btn {
-            padding: 8px 12px !important;
-            font-size: 0.8rem !important;
+            padding: 8px 6px !important;
+            font-size: clamp(0.65rem, 2.8vw, 0.78rem) !important;
+            white-space: nowrap !important;
           }
 
           .hero-trust-bar {
@@ -294,6 +347,177 @@
             height: 14px !important;
             width: auto !important;
           }
+        }
+
+        /* ==========================================
+           HERO PROMO FRAME & 5-CARD ECOSYSTEM STRIP
+           ========================================== */
+        .promo-banner-frame {
+            aspect-ratio: 16 / 10;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0b2447 0%, #19376d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.25);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .promo-banner-frame:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 42px -12px rgba(30, 86, 160, 0.28);
+        }
+        .promo-banner-frame img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .promo-banner-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .partner-strip-section {
+            padding: 0.75rem 0 0.2rem;
+        }
+        @media (min-width: 1024px) {
+            .partner-strip-section {
+                padding: 0.9rem 0 0.35rem;
+            }
+        }
+        .partner-strip-grid {
+            display: flex;
+            gap: 0.55rem;
+            overflow-x: auto;
+            padding: 0.25rem 0.15rem 0.45rem;
+            scroll-snap-type: x mandatory;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .partner-strip-grid::-webkit-scrollbar { display: none; }
+        @media (min-width: 1280px) {
+            .partner-strip-grid {
+                display: grid;
+                grid-template-columns: 1.28fr repeat(6, minmax(0, 1fr));
+                gap: 0.5rem;
+                overflow: visible;
+                padding: 0.25rem 0 0.4rem;
+            }
+        }
+        .partner-pill-card {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.6rem 0.7rem;
+            border-radius: 0.9rem;
+            border-width: 1px;
+            border-style: solid;
+            text-decoration: none;
+            min-width: 158px;
+            height: 100%;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .partner-pill-wide {
+            min-width: 192px;
+        }
+        @media (min-width: 1280px) {
+            .partner-pill-card,
+            .partner-pill-wide {
+                min-width: 0;
+                flex-shrink: 1;
+                padding: 0.6rem 0.65rem;
+            }
+        }
+        .partner-pill-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.16);
+        }
+        .partner-pill-icon {
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 0.65rem;
+            background-color: rgba(255, 255, 255, 0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+        .partner-pill-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            color: #0f172a;
+            line-height: 1.18;
+        }
+        .partner-pill-sub {
+            font-size: 0.67rem;
+            color: #475569;
+            font-weight: 500;
+            line-height: 1.25;
+            margin-top: 1px;
+        }
+
+        .katalog-header-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.65rem;
+        }
+        @media (min-width: 640px) {
+            .katalog-header-row { margin-bottom: 0.85rem; }
+        }
+
+        .hero-cta-3grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr 0.85fr;
+            gap: 0.45rem;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+        @media (min-width: 640px) {
+            .hero-cta-3grid {
+                grid-template-columns: 1.15fr 1fr 0.9fr;
+                gap: 0.75rem;
+            }
+        }
+        .btn-hero-konsultasi {
+            background: linear-gradient(135deg, #0f4c81 0%, #1d6fa5 100%);
+            color: #ffffff;
+            border: 1px solid #0f4c81;
+            border-radius: 0.65rem;
+            box-shadow: 0 6px 16px -4px rgba(15, 76, 129, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .btn-hero-konsultasi:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -6px rgba(15, 76, 129, 0.35);
+        }
+        .btn-hero-katalog {
+            background-color: #ffffff;
+            color: #0f4c81;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 0.65rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .btn-hero-katalog:hover {
+            background-color: #f0f7ff;
+            border-color: #60a5fa;
+            transform: translateY(-1px);
+        }
+        .btn-hero-bermitra {
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1.5px solid #a7f3d0;
+            border-radius: 0.65rem;
+            box-shadow: 0 2px 8px rgba(6, 95, 70, 0.06);
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .btn-hero-bermitra:hover {
+            background-color: #d1fae5;
+            border-color: #6ee7b7;
+            transform: translateY(-1px);
         }
 
     </style>
@@ -327,10 +551,24 @@
                             Pilihan bijak dapatkan perangkat spesifikasi tinggi — lolos uji QC ketat, dilengkapi garansi software <span class="text-lifetime-glow">Lifetime</span> dan terjamin, serta dukungan after-sales yang siap membantu Anda kapan saja.
                         </p>
 
-                        <!-- Tombol CTA -->
-                        <div class="hero-buttons flex flex-row w-full gap-2 sm:gap-4 mb-4">
-                            <a href="https://wa.me/628567354046?text=Halo%20LKtech,%20saya%20ingin%20Konsultasi%20Gratis." target="_blank" class="btn btn-primary flex-1 justify-center text-center px-2 sm:px-4 py-2 sm:py-2.5 bg-brand-600 border border-brand-600 text-white font-extrabold rounded-lg shadow-md hover:bg-brand-700 transition text-xs sm:text-sm flex items-center gap-1 sm:gap-2">Konsultasi Gratis</a>
-                            <a href="{{ route('katalog.index', ['category_id' => 1]) }}" class="btn btn-outline flex-1 justify-center text-center px-2 sm:px-4 py-2 sm:py-2.5 bg-transparent border-2 border-brand-600 text-brand-600 font-extrabold rounded-lg hover:bg-brand-50 transition text-xs sm:text-sm flex items-center gap-1 sm:gap-2">Lihat Katalog</a>
+                        <!-- Tombol CTA (3 Tombol Sejajar Rapi & Sejuk) -->
+                        <div class="hero-buttons hero-cta-3grid">
+                            <a href="https://wa.me/628567354046?text=Halo%20LKtech,%20saya%20ingin%20Konsultasi%20Gratis." target="_blank" class="btn btn-hero-konsultasi justify-center text-center px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap">
+                                <i class='bx bxl-whatsapp text-sm sm:text-base shrink-0 hidden sm:inline-block'></i>
+                                <span>Konsultasi Gratis</span>
+                            </a>
+                            <a href="{{ route('katalog.index', ['category_id' => 1]) }}" class="btn btn-hero-katalog justify-center text-center px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap">
+                                <i class='bx bx-grid-alt text-sm sm:text-base shrink-0 hidden sm:inline-block'></i>
+                                <span>Lihat Katalog</span>
+                            </a>
+                            <button type="button"
+                                    onclick="window.dispatchEvent(new CustomEvent('open-contact-modal'));"
+                                    class="btn btn-hero-bermitra justify-center text-center px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0 hidden sm:inline-block">
+                                    <path d="M11.6 15.2a1 1 0 0 1-1.4 0l-3.4-3.4a3 3 0 0 1 0-4.2l1.6-1.6a3 3 0 0 1 4.2 0l.4.4.4-.4a3 3 0 0 1 4.2 0l1.6 1.6a3 3 0 0 1 0 4.2l-4.6 4.6a1 1 0 0 1-1.4-1.4l4.6-4.6a1 1 0 0 0 0-1.4L16.2 7.4a1 1 0 0 0-1.4 0l-1.1 1.1a1 1 0 0 1-1.4 0l-1.1-1.1a1 1 0 0 0-1.4 0L8.2 9a1 1 0 0 0 0 1.4l3.4 3.4a1 1 0 0 1 0 1.4zM4 13a1 1 0 0 1 1 1v3h2a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm16 0a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-3a1 1 0 1 1 0-2h2v-3a1 1 0 0 1 1-1z"/>
+                                </svg>
+                                <span>Bermitra</span>
+                            </button>
                         </div>
 
                         <!-- Marketplace & Rating Bar (Rapat & 1 Baris di Mobile) -->
@@ -386,7 +624,7 @@
                                     }
                                  }">
                                  
-                                <div class="relative overflow-hidden rounded-3xl shadow-2xl transform hover:scale-105 transition duration-700 aspect-[16/9] bg-white border border-white/20 group-hover:scale-105">
+                                <div class="promo-banner-frame relative">
                                     @foreach($promoBanners as $index => $banner)
                                         <div x-show="activeSlide === {{ $index }}" 
                                              x-transition:enter="transition ease-out duration-700"
@@ -404,15 +642,16 @@
                                                     $cleanPath = str_replace('public/', '', $banner['image']);
                                                     $imgSrc = asset('storage/' . $cleanPath);
                                                 }
+                                                $isProductBanner = isset($banner['title']);
                                             @endphp
                                             @if(!empty($banner['link']))
                                                 <a href="{{ $banner['link'] }}" class="block w-full h-full relative">
-                                                    <img width="800" height="450" @if($index === 0) loading="eager" fetchpriority="high" decoding="sync" @else loading="lazy" fetchpriority="low" decoding="async" @endif src="{{ $imgSrc }}" alt="Promo Banner {{ $index + 1 }}" class="w-full h-full object-cover rounded-3xl">
-                                                    @if(isset($banner['title']))
+                                                    <img width="800" height="500" @if($index === 0) loading="eager" fetchpriority="high" decoding="sync" @else loading="lazy" fetchpriority="low" decoding="async" @endif src="{{ $imgSrc }}" alt="Promo Banner {{ $index + 1 }}" class="w-full h-full {{ $isProductBanner ? 'object-cover' : 'object-contain' }}">
+                                                    @if($isProductBanner)
                                                         <!-- Promo Badge moved to Top-Right -->
-                                                        <div class="absolute top-3 right-3 bg-gradient-to-r from-red-600 to-amber-500 text-white text-[10px] px-2 py-0.5 rounded-full shadow-md font-bold uppercase tracking-wide z-10">🔥 Hot Promo</div>
+                                                        <div class="absolute top-3 right-3 bg-gradient-to-r from-red-600 to-amber-500 text-white text-[10px] px-2.5 py-0.5 rounded-full shadow-md font-bold uppercase tracking-wide z-10">🔥 Hot Promo</div>
                                                         
-                                                        <div class="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/95 via-black/60 to-transparent rounded-b-3xl flex flex-col justify-end px-3 pb-3 sm:px-4 sm:pb-4">
+                                                        <div class="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/95 via-black/65 to-transparent flex flex-col justify-end px-4 pb-3.5">
                                                             <h3 class="text-white font-bold text-xs sm:text-sm leading-tight mb-0.5 font-montserrat">{{ $banner['title'] }}</h3>
                                                             
                                                             @php
@@ -447,7 +686,7 @@
                                                     @endif
                                                 </a>
                                             @else
-                                                <img width="800" height="450" @if($index === 0) loading="eager" fetchpriority="high" decoding="sync" @else loading="lazy" fetchpriority="low" decoding="async" @endif src="{{ $imgSrc }}" alt="Promo Banner {{ $index + 1 }}" class="w-full h-full object-cover rounded-3xl">
+                                                <img width="800" height="500" @if($index === 0) loading="eager" fetchpriority="high" decoding="sync" @else loading="lazy" fetchpriority="low" decoding="async" @endif src="{{ $imgSrc }}" alt="Promo Banner {{ $index + 1 }}" class="w-full h-full object-contain">
                                             @endif
                                         </div>
                                     @endforeach
@@ -464,8 +703,8 @@
                                         <i class='bx bx-chevron-right text-xl'></i>
                                     </button>
 
-                                    <!-- Dots Indicators (Proper margin-top) -->
-                                    <div class="flex justify-center gap-2 mt-4">
+                                    <!-- Dots Indicators -->
+                                    <div class="flex justify-center gap-2 mt-2.5">
                                         @foreach($promoBanners as $index => $banner)
                                             <button @click="activeSlide = {{ $index }}" 
                                                     aria-label="Lihat Banner {{ $loop->iteration }}"
@@ -486,11 +725,146 @@
 
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- 5 Business Unit & Partner Services Strip -->
+        <section class="partner-strip-section">
+            <div class="px-1.5 sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8">
+                <div class="partner-strip-grid">
+                    {{-- 0. Solusi IT & System Integrator / Hijas Indonesia --}}
+                    <a href="{{ route('hijas-indonesia') }}"
+                       class="partner-pill-card partner-pill-wide service-card"
+                       style="background-color: #eef2ff; border-color: #c7d2fe;">
+                        <div class="partner-pill-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="6" rx="1.5" fill="#1e40af"/>
+                                <rect x="3" y="13" width="18" height="6" rx="1.5" fill="#0f766e"/>
+                                <circle cx="7" cy="7" r="1" fill="#93c5fd"/>
+                                <circle cx="7" cy="16" r="1" fill="#5eead4"/>
+                                <path d="M13 7H17M13 16H17" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="partner-pill-title">Solusi IT &amp; System Integrator</p>
+                        </div>
+                    </a>
+
+                    {{-- 1. Starlink --}}
+                    <a href="{{ route('wifi-voucher') }}"
+                       class="partner-pill-card service-card"
+                       style="background-color: #eef5ff; border-color: #dbeafe;">
+                        <div class="partner-pill-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M2.5 9.5C7.8 4.8 16.2 4.8 21.5 9.5" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M5.7 13C9.3 9.7 14.7 9.7 18.3 13" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M9 16.3C10.7 14.8 13.3 14.8 15 16.3" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle cx="12" cy="19.5" r="1.6" fill="#1d4ed8"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="partner-pill-title">WiFi Voucher Starlink</p>
+                        </div>
+                    </a>
+
+                    {{-- 2. Furniture --}}
+                    <a href="{{ route('jasa-furniture') }}"
+                       class="partner-pill-card service-card"
+                       style="background-color: #fff6eb; border-color: #fed7aa;">
+                        <div class="partner-pill-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="5" y="5" width="14" height="8" rx="2.5" fill="#d97706"/>
+                                <path d="M3.5 11.5C3.5 10.4 4.4 9.5 5.5 9.5H6.5V15.5H3.5V11.5Z" fill="#b45309"/>
+                                <path d="M17.5 9.5H18.5C19.6 9.5 20.5 10.4 20.5 11.5V15.5H17.5V9.5Z" fill="#b45309"/>
+                                <rect x="5.5" y="12.5" width="13" height="4.5" rx="1.2" fill="#f59e0b"/>
+                                <path d="M6.5 17V20M17.5 17V20" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="partner-pill-title">Furniture</p>
+                            <p class="partner-pill-sub">Jasa Furniture</p>
+                        </div>
+                    </a>
+
+                    {{-- 3. Culinary / Martabak Jawara --}}
+                    <a href="{{ route('martabak-jawara') }}"
+                       class="partner-pill-card service-card"
+                       style="background-color: #fff1f2; border-color: #fecdd3;">
+                        <div class="partner-pill-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M3.5 9.5L5.2 4.5H18.8L20.5 9.5H3.5Z" fill="#ef4444"/>
+                                <path d="M3.5 9.5C3.5 10.9 4.6 12 6 12C7.4 12 8.5 10.9 8.5 9.5C8.5 10.9 9.6 12 11 12C12.4 12 13.5 10.9 13.5 9.5C13.5 10.9 14.6 12 16 12C17.4 12 18.5 10.9 18.5 9.5C18.5 10.9 19.6 12 20.5 12" stroke="#b91c1c" stroke-width="1.4"/>
+                                <rect x="5" y="12" width="14" height="7.5" rx="1.2" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>
+                                <rect x="8.5" y="14" width="7" height="3.5" rx="0.6" fill="#f59e0b"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="partner-pill-title">Culinary</p>
+                            <p class="partner-pill-sub">Martabak Jawara</p>
+                        </div>
+                    </a>
+
+                    {{-- 4. Laundry / LKClean --}}
+                    <a href="{{ route('laundry-sepatu') }}"
+                       class="partner-pill-card service-card"
+                       style="background-color: #eef9ff; border-color: #bae6fd;">
+                        <div class="partner-pill-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M3.5 15.5L6.5 9.5L10.5 11.5L13 8.5C14.8 11.2 17 12.6 20 13.2C20.8 13.4 21 14.3 21 15.5V17.5H3.5V15.5Z" fill="#0284c7"/>
+                                <rect x="3" y="17" width="18" height="2.4" rx="1" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.1"/>
+                                <circle cx="6.5" cy="5.5" r="1.4" fill="#38bdf8"/>
+                                <circle cx="10" cy="4.2" r="1" fill="#06b6d4"/>
+                                <circle cx="18" cy="6.2" r="1.2" fill="#38bdf8"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <p class="partner-pill-title">Laundry</p>
+                                <span style="color: #dc2626; background-color: #fee2e2; border: 1px solid #fecaca; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 9999px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3;">Baru</span>
+                            </div>
+                            <p class="partner-pill-sub">Laundry Sepatu</p>
+                        </div>
+                    </a>
+
+                    {{-- 5. E-waste / Bintang --}}
+                    <a href="{{ route('limbah-elektronik') }}"
+                       class="partner-pill-card service-card"
+                       style="background-color: #effdf5; border-color: #bbf7d0;">
+                        <div class="partner-pill-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3.5L15.2 9H8.8L12 3.5Z" fill="#16a34a"/>
+                                <path d="M5.5 13L8.7 18.5H3.2L5.5 13Z" fill="#22c55e"/>
+                                <path d="M18.5 13L20.8 18.5H15.3L18.5 13Z" fill="#15803d"/>
+                                <circle cx="12" cy="13.2" r="3.4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="partner-pill-title">E-waste</p>
+                            <p class="partner-pill-sub">Limbah Elektronik</p>
+                        </div>
+                    </a>
+
+                    {{-- 6. Jasa Digital / Pembuatan Website --}}
+                    <a href="{{ route('jasa-website') }}"
+                       class="partner-pill-card service-card"
+                       style="background-color: #f5f3ff; border-color: #ddd6fe;">
+                        <div class="partner-pill-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="12" cy="12" r="8.5" stroke="#4f46e5" stroke-width="1.9"/>
+                                <ellipse cx="12" cy="12" rx="4" ry="8.5" stroke="#6366f1" stroke-width="1.6"/>
+                                <path d="M4 12H20M5.5 8H18.5M5.5 16H18.5" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="partner-pill-title">Pembuatan Website</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
         @endif
 
         <!-- Product Grid Section -->
-        <div id="katalog" class="px-1.5 sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8 pt-0 pb-6 lg:pt-2 lg:pb-8 flex-shrink-0">
+        <div id="katalog" class="px-1.5 sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8 pt-2 pb-6 lg:pt-3 lg:pb-8 flex-shrink-0">
             
             @if(request()->has('search') && request()->search != '')
             <div class="mb-2 flex flex-wrap justify-between items-center gap-4">
@@ -501,6 +875,21 @@
                     </div>
                     <a href="{{ route('home') }}" class="text-brand-600 text-xs font-semibold hover:underline bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100 ml-auto">Lihat Semua</a>
                 </div>
+            </div>
+            @else
+            <div class="katalog-header-row">
+                <div class="min-w-0">
+                    <h2 class="text-lg sm:text-2xl font-black text-gray-900 font-montserrat tracking-tight leading-tight">
+                        Laptop Pilihan <span class="text-brand-600">Untukmu</span>
+                    </h2>
+                    <p class="text-gray-500 text-xs mt-0.5">
+                        Unit terlaris yang sudah lolos uji QC ketat LKTech
+                    </p>
+                </div>
+                <a href="{{ route('katalog.index', ['category_id' => 1]) }}"
+                   class="inline-flex items-center gap-1 text-brand-600 hover:text-brand-700 font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors">
+                    Lihat Semua <i class='bx bx-right-arrow-alt text-base sm:text-lg'></i>
+                </a>
             </div>
             @endif
 

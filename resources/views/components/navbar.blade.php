@@ -15,12 +15,144 @@
 .tagline-radiate-bluegold {
   animation: blueGoldRadiate 4s infinite ease-in-out;
 }
+
+/* Mega-Menu Semua Kategori (Ala Toco) */
+.lk-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lk-cat-btn:hover,
+.lk-cat-btn.is-open {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  background-color: #f8fafc;
+}
+.lk-mega-panel {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 100%;
+  margin-top: 0.35rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  z-index: 60;
+}
+.lk-mega-layout {
+  display: flex;
+  min-height: 310px;
+  max-height: 75vh;
+}
+.lk-mega-sidebar {
+  width: 15.5rem;
+  background-color: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+.lk-mega-cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  color: #475569;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.lk-mega-cat-item:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #0f172a;
+}
+.lk-mega-cat-item.is-active {
+  background-color: #ffffff;
+  color: #2563eb;
+  border-color: #e2e8f0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.lk-mega-content {
+  flex: 1;
+  padding: 1.4rem 1.75rem;
+  overflow-y: auto;
+  background-color: #ffffff;
+}
+.lk-mega-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.lk-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.25rem;
+}
+.lk-mega-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  margin-bottom: 0.65rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.lk-mega-col-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1e293b;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.lk-mega-link {
+  display: block;
+  font-size: 0.84rem;
+  color: #64748b;
+  padding: 0.22rem 0;
+  transition: color 0.15s ease, transform 0.15s ease;
+  text-decoration: none;
+}
+.lk-mega-link:hover {
+  color: #2563eb;
+  transform: translateX(2px);
+}
 </style>
-<header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm" x-data="{ mobileMenuOpen: false, mobileSearchOpen: false }">
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm" x-data="{ mobileMenuOpen: false, mobileSearchOpen: false, megaOpen: false, activeCat: 'laptop-pc' }">
     @php
         // Badge untuk riwayat pesanan telah dihapus karena menggunakan sistem tracker manual
     @endphp
-    <div class="max-w-[1400px] mx-auto px-1.5 sm:px-6 lg:px-8">
+    <div class="max-w-[1400px] mx-auto px-1.5 sm:px-6 lg:px-8 relative">
         <div class="flex items-center justify-between h-14 gap-2 sm:gap-4">
             
             <!-- Logo -->
@@ -44,81 +176,20 @@
             </div>
 
             <!-- Desktop Navigation Links -->
-            <div class="hidden md:flex items-center gap-6 text-sm font-bold text-gray-700">
+            <div class="hidden md:flex items-center gap-4 text-sm font-bold text-gray-700">
+                @if(!request()->routeIs('home'))
                 <a href="{{ route('home') }}" class="hover:text-brand-600 transition-colors {{ request()->routeIs('home') ? 'text-brand-600' : '' }}">Beranda</a>
                 <a href="{{ route('katalog.index', ['category_id' => 1]) }}" class="hover:text-brand-600 transition-colors {{ request()->routeIs('katalog.*') ? 'text-brand-600' : '' }}">Katalog</a>
-                <div class="relative group flex items-center h-full" x-data="{ open: false, mitraOpen: false, infoOpen: false }" @mouseleave="open = false; mitraOpen = false; infoOpen = false">
-                    <button @mouseover="open = true" class="hover:text-brand-600 transition-colors flex items-center gap-1 h-full py-4 -my-4 {{ request()->routeIs('rakit-pc') || request()->routeIs('jasa-website') || request()->routeIs('service-pc') || request()->routeIs('sewa-laptop') || request()->routeIs('wifi-voucher') || request()->routeIs('jasa-furniture') || request()->routeIs('martabak-jawara') || request()->routeIs('laundry-sepatu') || request()->routeIs('limbah-elektronik') || request()->routeIs('tentang-kami') || request()->routeIs('faq') || request()->routeIs('blog.index') ? 'text-brand-600' : '' }}">
-                        Layanan <i class='bx bx-chevron-down text-lg'></i>
-                    </button>
-                    <div x-show="open" x-transition.opacity class="absolute top-full left-0 pt-2 w-64 z-50" style="display: none;">
-                        <div class="bg-white border border-gray-100 rounded-xl shadow-lg py-1.5 overflow-hidden max-h-[80vh] overflow-y-auto">
-                            <!-- Layanan Utama -->
-                            <div class="px-4 py-1 mt-1">
-                                <span class="text-[10px] font-black text-brand-500 uppercase tracking-widest">Layanan Utama</span>
-                            </div>
-                            <a href="{{ route('service-pc') }}" class="block px-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                <span class="flex items-center gap-2"><i class='bx bx-wrench text-sm text-amber-400'></i> Service PC &amp; Laptop</span>
-                            </a>
-                            <a href="{{ route('rakit-pc') }}" class="block px-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                <span class="flex items-center gap-2"><i class='bx bx-desktop text-sm text-purple-400'></i> Rakit PC Custom</span>
-                            </a>
-                            <a href="{{ route('sewa-laptop') }}" class="block px-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                <span class="flex items-center gap-2"><i class='bx bx-calendar-check text-sm text-emerald-400'></i> Sewa PC &amp; Laptop</span>
-                            </a>
-                            <a href="{{ route('jasa-website') }}" class="block px-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                <span class="flex items-center gap-2"><i class='bx bx-globe text-sm text-indigo-400'></i> Jasa Pembuatan Website</span>
-                            </a>
-
-                            <!-- Layanan Mitra (Accordion) -->
-                            <div class="border-t border-gray-50 mt-1">
-                                <button @click="mitraOpen = !mitraOpen" class="w-full flex items-center justify-between px-4 py-2 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors cursor-pointer">
-                                    <span class="text-[10px] font-black text-brand-500 uppercase tracking-widest">Layanan Mitra</span>
-                                    <i class='bx text-sm text-gray-400 transition-transform duration-200' :class="mitraOpen ? 'bx-chevron-up' : 'bx-chevron-down'"></i>
-                                </button>
-                                <div x-show="mitraOpen" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1" class="bg-gray-50 pb-1" style="display:none;">
-                                    <a href="{{ route('wifi-voucher') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        WiFi Voucher Starlink
-                                    </a>
-                                    <a href="{{ route('jasa-furniture') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        Jasa Furniture
-                                    </a>
-                                    <a href="{{ route('martabak-jawara') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        Martabak Jawara
-                                    </a>
-                                    <a href="{{ route('laundry-sepatu') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        Laundry Sepatu (LKClean)
-                                    </a>
-                                    <a href="{{ route('limbah-elektronik') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        Limbah Elektronik (Bintang)
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Informasi (Accordion) -->
-                            <div class="border-t border-gray-50">
-                                <button @click="infoOpen = !infoOpen" class="w-full flex items-center justify-between px-4 py-2 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors cursor-pointer">
-                                    <span class="text-[10px] font-black text-brand-500 uppercase tracking-widest">Informasi</span>
-                                    <i class='bx text-sm text-gray-400 transition-transform duration-200' :class="infoOpen ? 'bx-chevron-up' : 'bx-chevron-down'"></i>
-                                </button>
-                                <div x-show="infoOpen" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1" class="bg-gray-50 pb-1" style="display:none;">
-                                    <a href="{{ route('tentang-kami') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        Tentang Kami
-                                    </a>
-                                    <a href="{{ route('faq') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        FAQ &amp; Bantuan
-                                    </a>
-                                    <a href="{{ route('blog.index') }}" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        Blog &amp; Panduan
-                                    </a>
-                                    <a href="https://www.tokopedia.com/lktech-tn-sereal" target="_blank" class="block pl-9 pr-4 py-1.5 text-[13px] font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
-                                        Toko Tokopedia
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endif
+                <button type="button"
+                        @click.stop="megaOpen = !megaOpen"
+                        :class="megaOpen ? 'is-open' : ''"
+                        class="lk-cat-btn"
+                        aria-expanded="false"
+                        :aria-expanded="megaOpen.toString()">
+                    <span>Semua Kategori</span>
+                    <i class='bx bx-chevron-down text-base transition-transform duration-200' :style="megaOpen ? 'transform: rotate(180deg);' : ''"></i>
+                </button>
             </div>
 
             <!-- Search Bar (Desktop) -->
@@ -193,6 +264,258 @@
             </div>
 
         </div>
+
+        <!-- MEGA-MENU DROPDOWN: SEMUA KATEGORI (Desktop) -->
+        <div x-show="megaOpen"
+             x-transition.opacity.duration.150ms
+             @click.outside="megaOpen = false"
+             @keydown.escape.window="megaOpen = false"
+             class="lk-mega-panel hidden md:block"
+             x-cloak>
+            <div class="lk-mega-layout">
+                <!-- Left Sidebar -->
+                <div class="lk-mega-sidebar">
+                    <button type="button" @mouseenter="activeCat = 'laptop-pc'" @click="activeCat = 'laptop-pc'"
+                            :class="activeCat === 'laptop-pc' ? 'is-active' : ''" class="lk-mega-cat-item">
+                        <span class="flex items-center gap-2.5">
+                            <i class='bx bx-laptop text-base' :style="activeCat === 'laptop-pc' ? 'color:#2563eb;' : 'color:#94a3b8;'"></i>
+                            <span>Laptop &amp; PC</span>
+                        </span>
+                    </button>
+
+                    <button type="button" @mouseenter="activeCat = 'layanan-utama'" @click="activeCat = 'layanan-utama'"
+                            :class="activeCat === 'layanan-utama' ? 'is-active' : ''" class="lk-mega-cat-item">
+                        <span class="flex items-center gap-2.5">
+                            <i class='bx bx-wrench text-base' :style="activeCat === 'layanan-utama' ? 'color:#2563eb;' : 'color:#94a3b8;'"></i>
+                            <span>Layanan Utama</span>
+                        </span>
+                    </button>
+
+                    <button type="button" @mouseenter="activeCat = 'laundry-sepatu'" @click="activeCat = 'laundry-sepatu'"
+                            :class="activeCat === 'laundry-sepatu' ? 'is-active' : ''" class="lk-mega-cat-item">
+                        <span class="flex items-center gap-2.5">
+                            <i class='bx bx-droplet text-base' :style="activeCat === 'laundry-sepatu' ? 'color:#2563eb;' : 'color:#94a3b8;'"></i>
+                            <span>Laundry Sepatu</span>
+                        </span>
+                        <span style="background-color: #ef4444; color: #ffffff; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; letter-spacing: 0.04em;">BARU</span>
+                    </button>
+
+                    <button type="button" @mouseenter="activeCat = 'layanan-mitra'" @click="activeCat = 'layanan-mitra'"
+                            :class="activeCat === 'layanan-mitra' ? 'is-active' : ''" class="lk-mega-cat-item">
+                        <span class="flex items-center gap-2.5">
+                            <i class='bx bx-store-alt text-base' :style="activeCat === 'layanan-mitra' ? 'color:#2563eb;' : 'color:#94a3b8;'"></i>
+                            <span>Layanan Mitra</span>
+                        </span>
+                    </button>
+
+                    <button type="button" @mouseenter="activeCat = 'informasi'" @click="activeCat = 'informasi'"
+                            :class="activeCat === 'informasi' ? 'is-active' : ''" class="lk-mega-cat-item">
+                        <span class="flex items-center gap-2.5">
+                            <i class='bx bx-info-circle text-base' :style="activeCat === 'informasi' ? 'color:#2563eb;' : 'color:#94a3b8;'"></i>
+                            <span>Informasi</span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Right Panel Content -->
+                <div class="lk-mega-content">
+
+                    {{-- 1. Laptop & PC --}}
+                    <div x-show="activeCat === 'laptop-pc'">
+                        <div class="lk-mega-header">
+                            <a href="{{ route('katalog.index', ['category_id' => 1]) }}" class="font-montserrat font-extrabold text-lg text-gray-800 hover:text-brand-600 flex items-center gap-1.5">
+                                <span>Laptop &amp; PC</span>
+                                <i class='bx bx-chevron-right text-xl text-gray-400'></i>
+                            </a>
+                        </div>
+                        <div class="lk-mega-grid">
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #dbeafe; color: #2563eb;"><i class='bx bx-briefcase'></i></div>
+                                <h4 class="lk-mega-col-title">Laptop Bisnis <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('katalog.index', ['category_id' => 1, 'search' => 'ThinkPad']) }}" class="lk-mega-link">Lenovo ThinkPad</a>
+                                <a href="{{ route('katalog.index', ['category_id' => 1, 'search' => 'EliteBook']) }}" class="lk-mega-link">HP EliteBook</a>
+                                <a href="{{ route('katalog.index', ['category_id' => 1, 'search' => 'Latitude']) }}" class="lk-mega-link">Dell Latitude</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #e0e7ff; color: #4f46e5;"><i class='bx bx-laptop'></i></div>
+                                <h4 class="lk-mega-col-title">Laptop Harian <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('katalog.index', ['category_id' => 1, 'search' => 'ASUS']) }}" class="lk-mega-link">ASUS Series</a>
+                                <a href="{{ route('katalog.index', ['category_id' => 1, 'search' => 'Acer']) }}" class="lk-mega-link">Acer Series</a>
+                                <a href="{{ route('katalog.index', ['category_id' => 1, 'search' => 'IdeaPad']) }}" class="lk-mega-link">Lenovo IdeaPad</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #f3e8ff; color: #9333ea;"><i class='bx bx-chip'></i></div>
+                                <h4 class="lk-mega-col-title">PC &amp; Komponen <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('rakit-pc') }}" class="lk-mega-link">Rakit PC Custom</a>
+                                <a href="{{ route('katalog.index', ['search' => 'Software']) }}" class="lk-mega-link">Lisensi &amp; Software</a>
+                                <a href="{{ route('katalog.index') }}" class="lk-mega-link">Aksesoris &amp; Sparepart</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #ffe4e6; color: #e11d48;"><i class='bx bxs-hot'></i></div>
+                                <h4 class="lk-mega-col-title">Promo &amp; Bundling <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('home') }}#katalog" class="lk-mega-link">Hot Promo Minggu Ini</a>
+                                <a href="{{ route('katalog.index', ['category_id' => 1]) }}" class="lk-mega-link">Lihat Semua Katalog</a>
+                                <a href="{{ route('faq') }}" class="lk-mega-link">Garansi Software Lifetime</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 2. Layanan Utama --}}
+                    <div x-show="activeCat === 'layanan-utama'" style="display: none;">
+                        <div class="lk-mega-header">
+                            <span class="font-montserrat font-extrabold text-lg text-gray-800 flex items-center gap-1.5">
+                                <span>Layanan Utama</span>
+                                <i class='bx bx-chevron-right text-xl text-gray-400'></i>
+                            </span>
+                        </div>
+                        <div class="lk-mega-grid">
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #e0e7ff; color: #4f46e5;"><i class='bx bx-wrench'></i></div>
+                                <h4 class="lk-mega-col-title">Service &amp; Perbaikan <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('service-pc') }}" class="lk-mega-link">Service PC &amp; Laptop</a>
+                                <a href="{{ route('service-pc') }}" class="lk-mega-link">Ganti LCD &amp; Baterai</a>
+                                <a href="{{ route('service-pc') }}" class="lk-mega-link">Cleaning &amp; Thermal Paste</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #f3e8ff; color: #9333ea;"><i class='bx bx-desktop'></i></div>
+                                <h4 class="lk-mega-col-title">Rakit &amp; Upgrade <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('rakit-pc') }}" class="lk-mega-link">Rakit PC Custom</a>
+                                <a href="{{ route('service-pc') }}" class="lk-mega-link">Upgrade SSD &amp; RAM</a>
+                                <a href="https://wa.me/628567354046" target="_blank" class="lk-mega-link">Konsultasi Spek Gratis</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #ccfbf1; color: #0d9488;"><i class='bx bx-calendar-check'></i></div>
+                                <h4 class="lk-mega-col-title">Sewa Perangkat <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('sewa-laptop') }}" class="lk-mega-link">Sewa Laptop Harian / Bulanan</a>
+                                <a href="{{ route('sewa-laptop') }}" class="lk-mega-link">Sewa PC Event &amp; Kantor</a>
+                                <a href="{{ route('sewa-laptop') }}" class="lk-mega-link">Lacak Status Sewa</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #e0f2fe; color: #0284c7;"><i class='bx bx-globe'></i></div>
+                                <h4 class="lk-mega-col-title">Jasa Digital <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('jasa-website') }}" class="lk-mega-link">Jasa Pembuatan Website</a>
+                                <a href="{{ route('jasa-website') }}" class="lk-mega-link">Company Profile &amp; UMKM</a>
+                                <a href="{{ route('jasa-website') }}" class="lk-mega-link">Sistem Web &amp; Toko Online</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 3. Laundry Sepatu (LKClean) --}}
+                    <div x-show="activeCat === 'laundry-sepatu'" style="display: none;">
+                        <div class="lk-mega-header">
+                            <a href="{{ route('laundry-sepatu') }}" class="font-montserrat font-extrabold text-lg text-gray-800 hover:text-brand-600 flex items-center gap-1.5">
+                                <span>Laundry Sepatu (LKClean)</span>
+                                <i class='bx bx-chevron-right text-xl text-gray-400'></i>
+                            </a>
+                        </div>
+                        <div class="lk-mega-grid">
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #e0f2fe; color: #0284c7;"><i class='bx bx-droplet'></i></div>
+                                <h4 class="lk-mega-col-title">Paket Cuci Sepatu <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Easy Clean (Rp 25.000)</a>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Basic Clean (Rp 30.000)</a>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Deep Clean (Rp 45.000)</a>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Premium Clean (Rp 55.000)</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #fef3c7; color: #d97706;"><i class='bx bxs-zap'></i></div>
+                                <h4 class="lk-mega-col-title">Perawatan Khusus <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Express 1 Hari (+Rp 15.000)</a>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Lem Sepatu / Reglue</a>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Leather &amp; Suede Treatment</a>
+                                <a href="{{ route('laundry-sepatu') }}" class="lk-mega-link">Gratis Pickup &lt; 2 km Bogor</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #d1fae5; color: #059669;"><i class='bx bx-images'></i></div>
+                                <h4 class="lk-mega-col-title">Galeri &amp; Info <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('laundry-sepatu') }}#hasil" class="lk-mega-link">Galeri Before &amp; After</a>
+                                <a href="{{ route('laundry-sepatu') }}#faq" class="lk-mega-link">FAQ &amp; Estimasi Harga</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 4. Layanan Mitra --}}
+                    <div x-show="activeCat === 'layanan-mitra'" style="display: none;">
+                        <div class="lk-mega-header">
+                            <span class="font-montserrat font-extrabold text-lg text-gray-800 flex items-center gap-1.5">
+                                <span>Layanan Mitra</span>
+                                <i class='bx bx-chevron-right text-xl text-gray-400'></i>
+                            </span>
+                        </div>
+                        <div class="lk-mega-grid">
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #e0f2fe; color: #0284c7;"><i class='bx bx-wifi'></i></div>
+                                <h4 class="lk-mega-col-title">Konektivitas <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('wifi-voucher') }}" class="lk-mega-link">WiFi Voucher Starlink</a>
+                                <a href="{{ route('wifi-voucher') }}" class="lk-mega-link">Skema Kemitraan Hotspot</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #fef3c7; color: #b45309;"><i class='bx bx-chair'></i></div>
+                                <h4 class="lk-mega-col-title">Furniture <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('jasa-furniture') }}" class="lk-mega-link">Jasa Furniture (S3)</a>
+                                <a href="{{ route('jasa-furniture') }}" class="lk-mega-link">Meja Kerja &amp; Custom Interior</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #ffe4e6; color: #e11d48;"><i class='bx bx-restaurant'></i></div>
+                                <h4 class="lk-mega-col-title">Kuliner <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('martabak-jawara') }}" class="lk-mega-link">Martabak Jawara</a>
+                                <a href="{{ route('martabak-jawara') }}" class="lk-mega-link">Menu Spesial &amp; Order</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #e0f2fe; color: #0891b2;"><i class='bx bx-droplet'></i></div>
+                                <h4 class="lk-mega-col-title">Laundry <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('laundry-sepatu') }}" class="lk-mega-link">Laundry Sepatu (LKClean)</a>
+                                <a href="{{ route('laundry-sepatu') }}#layanan" class="lk-mega-link">Promo Cuci Sepatu</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #dcfce7; color: #16a34a;"><i class='bx bx-recycle'></i></div>
+                                <h4 class="lk-mega-col-title">Daur Ulang <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('limbah-elektronik') }}" class="lk-mega-link">Limbah Elektronik (Bintang)</a>
+                                <a href="{{ route('limbah-elektronik') }}" class="lk-mega-link">Jual E-Waste &amp; Barang Bekas</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #ccfbf1; color: #0f766e;"><i class='bx bx-shield-quarter'></i></div>
+                                <h4 class="lk-mega-col-title">IT Security <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('hijas-indonesia') }}" class="lk-mega-link">Hijas Indonesia (HIJAS)</a>
+                                <a href="{{ route('hijas-indonesia') }}#solusi" class="lk-mega-link">Security, Pentest &amp; Server</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 5. Informasi --}}
+                    <div x-show="activeCat === 'informasi'" style="display: none;">
+                        <div class="lk-mega-header">
+                            <span class="font-montserrat font-extrabold text-lg text-gray-800 flex items-center gap-1.5">
+                                <span>Informasi</span>
+                                <i class='bx bx-chevron-right text-xl text-gray-400'></i>
+                            </span>
+                        </div>
+                        <div class="lk-mega-grid">
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #f1f5f9; color: #475569;"><i class='bx bx-buildings'></i></div>
+                                <h4 class="lk-mega-col-title">Tentang LKTech <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('tentang-kami') }}" class="lk-mega-link">Tentang Kami</a>
+                                <a href="{{ route('faq') }}" class="lk-mega-link">FAQ &amp; Bantuan</a>
+                                <a href="{{ route('blog.index') }}" class="lk-mega-link">Blog &amp; Panduan</a>
+                                <a href="https://www.tokopedia.com/lktech-tn-sereal" target="_blank" class="lk-mega-link">Toko Tokopedia</a>
+                            </div>
+                            <div>
+                                <div class="lk-mega-icon" style="background-color: #fef3c7; color: #d97706;"><i class='bx bx-receipt'></i></div>
+                                <h4 class="lk-mega-col-title">Pesanan &amp; Kemitraan <i class='bx bx-chevron-up text-gray-400'></i></h4>
+                                <a href="{{ route('orders.index') }}" class="lk-mega-link">Riwayat &amp; Lacak Pesanan</a>
+                                <button type="button"
+                                        @click="megaOpen = false"
+                                        onclick="if (document.getElementById('lk-contact-modal')) { window.dispatchEvent(new CustomEvent('open-contact-modal')); } else { window.location.href = '{{ route('home', ['bermitra' => 1]) }}'; }"
+                                        class="lk-mega-link text-left cursor-pointer">
+                                    Ajukan Kemitraan (Bermitra)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Mobile Menu Dropdown -->
@@ -229,7 +552,7 @@
 
             <!-- Layanan Mitra — accordion -->
             @php
-                $isMitraActive = request()->routeIs('wifi-voucher') || request()->routeIs('jasa-furniture') || request()->routeIs('martabak-jawara') || request()->routeIs('laundry-sepatu') || request()->routeIs('limbah-elektronik');
+                $isMitraActive = request()->routeIs('wifi-voucher') || request()->routeIs('jasa-furniture') || request()->routeIs('martabak-jawara') || request()->routeIs('laundry-sepatu') || request()->routeIs('limbah-elektronik') || request()->routeIs('hijas-indonesia');
             @endphp
             <div x-data="{ mitraMobileOpen: {{ $isMitraActive ? 'true' : 'false' }} }" class="border-b border-gray-100">
                 <button @click="mitraMobileOpen = !mitraMobileOpen"
@@ -261,6 +584,9 @@
                     </a>
                     <a href="{{ route('limbah-elektronik') }}" class="block w-full px-4 py-1 text-[12px] transition-all duration-200 ease-in-out rounded-md border-b border-gray-50 {{ request()->routeIs('limbah-elektronik') ? 'text-brand-600 font-semibold border-l-2 border-brand-600' : 'text-gray-600 font-medium border-l-2 border-transparent hover:text-brand-600 hover:bg-brand-50 active:bg-brand-100/60' }}">
                         Limbah Elektronik (Bintang)
+                    </a>
+                    <a href="{{ route('hijas-indonesia') }}" class="block w-full px-4 py-1 text-[12px] transition-all duration-200 ease-in-out rounded-md border-b border-gray-50 {{ request()->routeIs('hijas-indonesia') ? 'text-brand-600 font-semibold border-l-2 border-brand-600' : 'text-gray-600 font-medium border-l-2 border-transparent hover:text-brand-600 hover:bg-brand-50 active:bg-brand-100/60' }}">
+                        Hijas Indonesia (IT Security)
                     </a>
                 </div>
             </div>
@@ -298,6 +624,16 @@
                         Toko Tokopedia
                     </a>
                 </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="button"
+                        onclick="if (document.getElementById('lk-contact-modal')) { window.dispatchEvent(new CustomEvent('open-contact-modal')); } else { window.location.href = '{{ route('home', ['bermitra' => 1]) }}'; }"
+                        @click="mobileMenuOpen = false"
+                        class="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl font-extrabold text-xs shadow-sm cursor-pointer"
+                        style="background-color: #fbbf24; color: #0f172a; border: 1px solid #f59e0b;">
+                    <span>🤝 Bermitra dengan LKTech</span>
+                </button>
             </div>
 
         </div>

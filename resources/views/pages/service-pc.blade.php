@@ -3,8 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Service PC &amp; Laptop - LKTech TN SEREAL</title>
-    <meta name="description" content="Layanan service PC dan laptop profesional di LKTech. Teknisi berpengalaman, sparepart original, garansi service. Cek status servis dengan nomor tiket.">
+    <title>Service PC &amp; Laptop Bogor Profesional – Garansi Service | LKTech</title>
+    <x-seo-meta
+        title="Service PC &amp; Laptop Bogor Profesional | LKTech Indonesia"
+        description="Layanan service PC dan laptop profesional di Tanah Sereal, Bogor. Teknisi berpengalaman, ganti LCD/baterai/SSD/RAM, cleaning, garansi service &amp; cek status online."
+        keywords="service laptop bogor, servis pc bogor, perbaikan laptop tanah sereal, ganti lcd laptop bogor, upgrade ssd ram bogor, LKTech service"
+        serviceName="Service PC &amp; Laptop LKTech Indonesia"
+        :canonical="route('service-pc')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Service PC & Laptop', 'url' => route('service-pc')]]"
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

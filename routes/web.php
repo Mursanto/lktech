@@ -173,6 +173,8 @@ Route::view('/laundry-sepatu', 'pages.laundry-sepatu')->name('laundry-sepatu');
 Route::redirect('/lkclean', '/laundry-sepatu', 301);
 Route::view('/layanan/limbah-elektronik', 'pages.limbah-elektronik')->name('limbah-elektronik');
 Route::redirect('/bintang-scrap', '/layanan/limbah-elektronik', 301);
+Route::view('/hijas-indonesia', 'pages.hijas-indonesia')->name('hijas-indonesia');
+Route::redirect('/hijas', '/hijas-indonesia', 301);
 Route::get('/service-pc', [PageController::class, 'servicePc'])->name('service-pc');
 Route::get('/sewa-laptop', [PageController::class, 'sewaLaptop'])->name('sewa-laptop');
 
@@ -200,6 +202,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('jasa-furniture'), 'changefreq' => 'monthly', 'priority' => '0.7'],
         ['loc' => route('martabak-jawara'), 'changefreq' => 'monthly', 'priority' => '0.7'],
         ['loc' => route('limbah-elektronik'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['loc' => route('hijas-indonesia'), 'changefreq' => 'weekly', 'priority' => '0.8'],
         ['loc' => route('blog.index'), 'changefreq' => 'weekly', 'priority' => '0.8'],
         ['loc' => route('tentang-kami'), 'changefreq' => 'monthly', 'priority' => '0.6'],
         ['loc' => route('faq'), 'changefreq' => 'monthly', 'priority' => '0.6'],

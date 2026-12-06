@@ -3,7 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>WiFi Voucher Starlink - LKTech TN SEREAL</title>
+    <title>WiFi Voucher Starlink – Kemitraan Internet Satelit | LKTech</title>
+    <x-seo-meta
+        title="WiFi Voucher Starlink – Solusi Internet Cepat &amp; Kemitraan | LKTech"
+        description="Layanan WiFi Voucher Starlink &amp; skema kemitraan hotspot internet satelit berkecepatan tinggi untuk kos, desa, cafe, dan kawasan wisata di Bogor &amp; Indonesia."
+        keywords="wifi voucher starlink, kemitraan starlink bogor, pasang internet starlink, usaha wifi voucher, hotspot mikrotik starlink, LKTech starlink"
+        serviceName="WiFi Voucher Starlink LKTech"
+        :image="asset('images/wifi_voucer.webp')"
+        :canonical="route('wifi-voucher')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'WiFi Voucher Starlink', 'url' => route('wifi-voucher')]]"
+    />
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

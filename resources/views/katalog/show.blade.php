@@ -4,6 +4,49 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $product->brand }} {{ $product->model_series }} - Katalog LKTech</title>
+    @php
+        $prodTitle = trim($product->brand . ' ' . $product->model_series);
+        $prodDesc = \Illuminate\Support\Str::limit(strip_tags($product->marketing_description ?? $product->description ?? ($prodTitle . ' berkualitas lolos uji QC ketat LKTech dengan garansi software lifetime.')), 155);
+        $prodImg = !empty($product->all_images) ? $product->all_images[0] : asset('images/LKtech.webp');
+        $prodUrl = route('katalog.show', $product->id);
+        $prodSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Product',
+                    'name' => $prodTitle,
+                    'description' => $prodDesc,
+                    'image' => $prodImg,
+                    'brand' => ['@type' => 'Brand', 'name' => $product->brand],
+                    'offers' => [
+                        '@type' => 'Offer',
+                        'url' => $prodUrl,
+                        'priceCurrency' => 'IDR',
+                        'price' => (int) $product->selling_price,
+                        'availability' => ($product->stock > 0 && $product->status !== 'Sold') ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                        'seller' => ['@type' => 'Organization', 'name' => 'LKTech Indonesia'],
+                    ],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Katalog', 'item' => route('katalog.index')],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $prodTitle, 'item' => $prodUrl],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <x-seo-meta
+        :title="$prodTitle . ' - Katalog LKTech'"
+        :description="$prodDesc"
+        :keywords="$prodTitle . ', jual ' . strtolower($product->brand) . ' bekas bogor, laptop second bergaransi, LKTech'"
+        type="product"
+        :image="$prodImg"
+        :canonical="$prodUrl"
+        :schema="$prodSchema"
+    />
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

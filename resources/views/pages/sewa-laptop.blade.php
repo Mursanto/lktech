@@ -3,8 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sewa PC &amp; Laptop - LKTech TN SEREAL</title>
-    <meta name="description" content="Sewa PC dan Laptop harian, mingguan, dan bulanan di LKTech. Spesifikasi tinggi, harga terjangkau, antar ke lokasi. Cek status kontrak sewa dengan nomor tiket.">
+    <title>Sewa PC &amp; Laptop Harian, Mingguan &amp; Bulanan Bogor | LKTech</title>
+    <x-seo-meta
+        title="Sewa PC &amp; Laptop Event &amp; Kantor di Bogor | LKTech Indonesia"
+        description="Sewa PC dan Laptop harian, mingguan, dan bulanan di Bogor &amp; Jabodetabek. Spesifikasi tinggi, siap pakai untuk event, pelatihan &amp; kantor, antar ke lokasi."
+        keywords="sewa laptop bogor, rental laptop bogor, sewa pc kantor, sewa laptop event harian bulanan, rental komputer bogor, LKTech sewa"
+        serviceName="Sewa PC &amp; Laptop LKTech Indonesia"
+        :canonical="route('sewa-laptop')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Sewa PC & Laptop', 'url' => route('sewa-laptop')]]"
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

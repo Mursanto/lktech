@@ -3,13 +3,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Martabak Jawara – Muara Enim | Menu & Pesan Antar</title>
-    <meta name="description" content="Martabak Jawara Muara Enim – Martabak premium dengan berbagai varian rasa. Tersedia di GrabFood & ShopeeFood. Jam buka 14.00–22.00. Pesan antar area Muara Enim & sekitarnya. Hubungi 0856-6492-8097.">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Martabak Jawara – Menu & Pesan Antar Muara Enim">
-    <meta property="og:description" content="Martabak premium berbagai varian rasa, tersedia di GrabFood & ShopeeFood. Buka 14.00–22.00 WIB.">
-    <meta property="og:image" content="{{ asset('images/martabak-jawara/Logo-Martabak-Jawara.webp') }}">
+    <title>Martabak Jawara – Muara Enim | Menu &amp; Pesan Antar | Mitra LKTech</title>
+    <x-seo-meta
+        title="Martabak Jawara – Menu &amp; Pesan Antar Muara Enim"
+        description="Martabak Jawara Muara Enim (Mitra LKTech) – Martabak manis &amp; telor premium berbagai varian rasa, tersedia di GrabFood &amp; ShopeeFood. Buka 14.00–22.00 WIB. Pesan antar 0856-6492-8097."
+        keywords="martabak jawara muara enim, martabak manis muara enim, martabak telor muara enim, kuliner muara enim, grabfood shopeefood martabak"
+        serviceName="Martabak Jawara Muara Enim"
+        area="Muara Enim, Sumatera Selatan"
+        phone="+6285664928097"
+        :image="asset('images/martabak-jawara/Logo-Martabak-Jawara.webp')"
+        :canonical="route('martabak-jawara')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Martabak Jawara', 'url' => route('martabak-jawara')]]"
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

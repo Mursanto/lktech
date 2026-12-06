@@ -3,8 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tentang Kami - LKTech TN SEREAL</title>
-    <meta name="description" content="Mengenal lebih dekat perjalanan, visi, misi, dan komitmen LKTech TN SEREAL sebagai mitra solusi teknologi informasi terpadu di Bogor dan seluruh Nusantara.">
+    <title>Tentang Kami - LKTech TN SEREAL | LKTech Indonesia</title>
+    <x-seo-meta
+        title="Tentang Kami – LKTech TN SEREAL (LKTech Indonesia)"
+        description="Mengenal lebih dekat perjalanan, visi, misi, dan komitmen LKTech TN SEREAL sebagai mitra solusi teknologi informasi terpadu dan ekosistem layanan mitra di Bogor &amp; Indonesia."
+        keywords="tentang LKTech, LKTech Indonesia, profil LKTech Bogor, toko laptop tanah sereal bogor"
+        schemaType="AboutPage"
+        serviceName="Tentang LKTech Indonesia"
+        :canonical="route('tentang-kami')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'Tentang Kami', 'url' => route('tentang-kami')]]"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">

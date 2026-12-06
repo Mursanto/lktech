@@ -1,5 +1,6 @@
 <!-- Modal Form Hubungi Kami -->
-<div x-data="{ showContactModal: false }" 
+<div id="lk-contact-modal"
+     x-data="{ showContactModal: {{ request()->boolean('bermitra') ? 'true' : 'false' }} }" 
      @open-contact-modal.window="showContactModal = true"
      x-show="showContactModal" 
      class="fixed inset-0 z-[100] flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4" x-cloak>

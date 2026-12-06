@@ -3,8 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>FAQ & Pusat Bantuan - LKTech TN SEREAL</title>
-    <meta name="description" content="Temukan jawaban atas pertanyaan seputar pembelian laptop, servis komputer, kebijakan garansi, cara pembayaran, dan layanan LKTech lainnya.">
+    <title>FAQ &amp; Pusat Bantuan - LKTech TN SEREAL</title>
+    <x-seo-meta
+        title="FAQ &amp; Pusat Bantuan – LKTech Indonesia"
+        description="Temukan jawaban atas pertanyaan seputar pembelian laptop bekas bergaransi, servis komputer, kebijakan garansi software lifetime, cara pembayaran, dan layanan mitra LKTech."
+        keywords="faq LKTech, garansi laptop LKTech, cara order LKTech, bantuan service laptop bogor, kebijakan privasi LKTech"
+        schemaType="WebPage"
+        serviceName="FAQ &amp; Pusat Bantuan LKTech"
+        :canonical="route('faq')"
+        :breadcrumbs="[['name' => 'Beranda', 'url' => url('/')], ['name' => 'FAQ & Bantuan', 'url' => route('faq')]]"
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
