@@ -380,20 +380,64 @@
                 padding: 0.9rem 0 0.35rem;
             }
         }
+        .partner-strip-wrap {
+            position: relative;
+        }
         .partner-strip-grid {
             display: flex;
-            gap: 0.55rem;
+            gap: 0.5rem;
             overflow-x: auto;
-            padding: 0.25rem 0.15rem 0.45rem;
+            padding: 0.25rem 1.35rem 0.45rem;
             scroll-snap-type: x mandatory;
+            scroll-padding-inline: 1.35rem;
+            scroll-behavior: smooth;
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
         .partner-strip-grid::-webkit-scrollbar { display: none; }
+        .partner-scroll-btn {
+            position: absolute;
+            top: calc(50% - 2px);
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+            cursor: pointer;
+            transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+        .partner-scroll-btn:hover {
+            background-color: #f8fafc;
+            color: #0f4c81;
+        }
+        .partner-scroll-btn.is-edge {
+            opacity: 0.5;
+        }
+        .partner-scroll-prev { left: 0; }
+        .partner-scroll-next { right: 0; }
+        @media (max-width: 1279px) {
+            .partner-order-laundry { order: 1; }
+            .partner-order-ewaste { order: 2; }
+            .partner-order-solusi-it { order: 3; }
+            .partner-order-wifi { order: 4; }
+            .partner-order-furniture { order: 5; }
+            .partner-order-culinary { order: 6; }
+            .partner-order-website { order: 7; }
+        }
         @media (min-width: 1280px) {
+            .partner-scroll-btn {
+                display: none;
+            }
             .partner-strip-grid {
                 display: grid;
-                grid-template-columns: 1.28fr repeat(6, minmax(0, 1fr));
+                grid-template-columns: repeat(7, minmax(0, 1fr));
                 gap: 0.5rem;
                 overflow: visible;
                 padding: 0.25rem 0 0.4rem;
@@ -408,19 +452,15 @@
             border-width: 1px;
             border-style: solid;
             text-decoration: none;
-            min-width: 158px;
+            min-width: 152px;
             height: 100%;
             flex-shrink: 0;
             scroll-snap-align: start;
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
         }
-        .partner-pill-wide {
-            min-width: 192px;
-        }
         @media (min-width: 1280px) {
-            .partner-pill-card,
-            .partner-pill-wide {
+            .partner-pill-card {
                 min-width: 0;
                 flex-shrink: 1;
                 padding: 0.6rem 0.65rem;
@@ -458,7 +498,7 @@
 
         .katalog-header-row {
             display: flex;
-            align-items: flex-end;
+            align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
             margin-bottom: 0.65rem;
@@ -727,137 +767,154 @@
             </div>
         </section>
 
-        <!-- 5 Business Unit & Partner Services Strip -->
+        <!-- 7 Business Unit & Partner Services Strip -->
         <section class="partner-strip-section">
             <div class="px-1.5 sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8">
-                <div class="partner-strip-grid">
-                    {{-- 0. Solusi IT & System Integrator / Hijas Indonesia --}}
-                    <a href="{{ route('hijas-indonesia') }}"
-                       class="partner-pill-card partner-pill-wide service-card"
-                       style="background-color: #eef2ff; border-color: #c7d2fe;">
-                        <div class="partner-pill-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="6" rx="1.5" fill="#1e40af"/>
-                                <rect x="3" y="13" width="18" height="6" rx="1.5" fill="#0f766e"/>
-                                <circle cx="7" cy="7" r="1" fill="#93c5fd"/>
-                                <circle cx="7" cy="16" r="1" fill="#5eead4"/>
-                                <path d="M13 7H17M13 16H17" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="partner-pill-title">Solusi IT &amp; System Integrator</p>
-                        </div>
-                    </a>
+                <div class="partner-strip-wrap">
+                    <button type="button" id="partnerStripPrev" class="partner-scroll-btn partner-scroll-prev is-edge" aria-label="Geser layanan ke kiri">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
 
-                    {{-- 1. Starlink --}}
-                    <a href="{{ route('wifi-voucher') }}"
-                       class="partner-pill-card service-card"
-                       style="background-color: #eef5ff; border-color: #dbeafe;">
-                        <div class="partner-pill-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M2.5 9.5C7.8 4.8 16.2 4.8 21.5 9.5" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
-                                <path d="M5.7 13C9.3 9.7 14.7 9.7 18.3 13" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
-                                <path d="M9 16.3C10.7 14.8 13.3 14.8 15 16.3" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
-                                <circle cx="12" cy="19.5" r="1.6" fill="#1d4ed8"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="partner-pill-title">WiFi Voucher Starlink</p>
-                        </div>
-                    </a>
-
-                    {{-- 2. Furniture --}}
-                    <a href="{{ route('jasa-furniture') }}"
-                       class="partner-pill-card service-card"
-                       style="background-color: #fff6eb; border-color: #fed7aa;">
-                        <div class="partner-pill-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <rect x="5" y="5" width="14" height="8" rx="2.5" fill="#d97706"/>
-                                <path d="M3.5 11.5C3.5 10.4 4.4 9.5 5.5 9.5H6.5V15.5H3.5V11.5Z" fill="#b45309"/>
-                                <path d="M17.5 9.5H18.5C19.6 9.5 20.5 10.4 20.5 11.5V15.5H17.5V9.5Z" fill="#b45309"/>
-                                <rect x="5.5" y="12.5" width="13" height="4.5" rx="1.2" fill="#f59e0b"/>
-                                <path d="M6.5 17V20M17.5 17V20" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="partner-pill-title">Furniture</p>
-                            <p class="partner-pill-sub">Jasa Furniture</p>
-                        </div>
-                    </a>
-
-                    {{-- 3. Culinary / Martabak Jawara --}}
-                    <a href="{{ route('martabak-jawara') }}"
-                       class="partner-pill-card service-card"
-                       style="background-color: #fff1f2; border-color: #fecdd3;">
-                        <div class="partner-pill-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M3.5 9.5L5.2 4.5H18.8L20.5 9.5H3.5Z" fill="#ef4444"/>
-                                <path d="M3.5 9.5C3.5 10.9 4.6 12 6 12C7.4 12 8.5 10.9 8.5 9.5C8.5 10.9 9.6 12 11 12C12.4 12 13.5 10.9 13.5 9.5C13.5 10.9 14.6 12 16 12C17.4 12 18.5 10.9 18.5 9.5C18.5 10.9 19.6 12 20.5 12" stroke="#b91c1c" stroke-width="1.4"/>
-                                <rect x="5" y="12" width="14" height="7.5" rx="1.2" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>
-                                <rect x="8.5" y="14" width="7" height="3.5" rx="0.6" fill="#f59e0b"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="partner-pill-title">Culinary</p>
-                            <p class="partner-pill-sub">Martabak Jawara</p>
-                        </div>
-                    </a>
-
-                    {{-- 4. Laundry / LKClean --}}
-                    <a href="{{ route('laundry-sepatu') }}"
-                       class="partner-pill-card service-card"
-                       style="background-color: #eef9ff; border-color: #bae6fd;">
-                        <div class="partner-pill-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M3.5 15.5L6.5 9.5L10.5 11.5L13 8.5C14.8 11.2 17 12.6 20 13.2C20.8 13.4 21 14.3 21 15.5V17.5H3.5V15.5Z" fill="#0284c7"/>
-                                <rect x="3" y="17" width="18" height="2.4" rx="1" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.1"/>
-                                <circle cx="6.5" cy="5.5" r="1.4" fill="#38bdf8"/>
-                                <circle cx="10" cy="4.2" r="1" fill="#06b6d4"/>
-                                <circle cx="18" cy="6.2" r="1.2" fill="#38bdf8"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <p class="partner-pill-title">Laundry</p>
-                                <span style="color: #dc2626; background-color: #fee2e2; border: 1px solid #fecaca; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 9999px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3;">Baru</span>
+                    <div id="partnerStripGrid" class="partner-strip-grid">
+                        {{-- Solusi IT / Hijas Indonesia --}}
+                        <a href="{{ route('hijas-indonesia') }}"
+                           class="partner-pill-card partner-order-solusi-it service-card"
+                           style="background-color: #eef2ff; border-color: #c7d2fe;">
+                            <div class="partner-pill-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="6" rx="1.5" fill="#1e40af"/>
+                                    <rect x="3" y="13" width="18" height="6" rx="1.5" fill="#0f766e"/>
+                                    <circle cx="7" cy="7" r="1" fill="#93c5fd"/>
+                                    <circle cx="7" cy="16" r="1" fill="#5eead4"/>
+                                    <path d="M13 7H17M13 16H17" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                                </svg>
                             </div>
-                            <p class="partner-pill-sub">Laundry Sepatu</p>
-                        </div>
-                    </a>
+                            <div class="min-w-0">
+                                <p class="partner-pill-title">Solusi IT</p>
+                                <p class="partner-pill-sub">Hijas Indonesia</p>
+                            </div>
+                        </a>
 
-                    {{-- 5. E-waste / Bintang --}}
-                    <a href="{{ route('limbah-elektronik') }}"
-                       class="partner-pill-card service-card"
-                       style="background-color: #effdf5; border-color: #bbf7d0;">
-                        <div class="partner-pill-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M12 3.5L15.2 9H8.8L12 3.5Z" fill="#16a34a"/>
-                                <path d="M5.5 13L8.7 18.5H3.2L5.5 13Z" fill="#22c55e"/>
-                                <path d="M18.5 13L20.8 18.5H15.3L18.5 13Z" fill="#15803d"/>
-                                <circle cx="12" cy="13.2" r="3.4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="partner-pill-title">E-waste</p>
-                            <p class="partner-pill-sub">Limbah Elektronik</p>
-                        </div>
-                    </a>
+                        {{-- WiFi / V-Starlink --}}
+                        <a href="{{ route('wifi-voucher') }}"
+                           class="partner-pill-card partner-order-wifi service-card"
+                           style="background-color: #eef5ff; border-color: #dbeafe;">
+                            <div class="partner-pill-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M2.5 9.5C7.8 4.8 16.2 4.8 21.5 9.5" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M5.7 13C9.3 9.7 14.7 9.7 18.3 13" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M9 16.3C10.7 14.8 13.3 14.8 15 16.3" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                                    <circle cx="12" cy="19.5" r="1.6" fill="#1d4ed8"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="partner-pill-title">WiFi</p>
+                                <p class="partner-pill-sub">V-Starlink</p>
+                            </div>
+                        </a>
 
-                    {{-- 6. Jasa Digital / Pembuatan Website --}}
-                    <a href="{{ route('jasa-website') }}"
-                       class="partner-pill-card service-card"
-                       style="background-color: #f5f3ff; border-color: #ddd6fe;">
-                        <div class="partner-pill-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <circle cx="12" cy="12" r="8.5" stroke="#4f46e5" stroke-width="1.9"/>
-                                <ellipse cx="12" cy="12" rx="4" ry="8.5" stroke="#6366f1" stroke-width="1.6"/>
-                                <path d="M4 12H20M5.5 8H18.5M5.5 16H18.5" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="partner-pill-title">Pembuatan Website</p>
-                        </div>
-                    </a>
+                        {{-- Furniture --}}
+                        <a href="{{ route('jasa-furniture') }}"
+                           class="partner-pill-card partner-order-furniture service-card"
+                           style="background-color: #fff6eb; border-color: #fed7aa;">
+                            <div class="partner-pill-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="5" y="5" width="14" height="8" rx="2.5" fill="#d97706"/>
+                                    <path d="M3.5 11.5C3.5 10.4 4.4 9.5 5.5 9.5H6.5V15.5H3.5V11.5Z" fill="#b45309"/>
+                                    <path d="M17.5 9.5H18.5C19.6 9.5 20.5 10.4 20.5 11.5V15.5H17.5V9.5Z" fill="#b45309"/>
+                                    <rect x="5.5" y="12.5" width="13" height="4.5" rx="1.2" fill="#f59e0b"/>
+                                    <path d="M6.5 17V20M17.5 17V20" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="partner-pill-title">Furniture</p>
+                                <p class="partner-pill-sub">Jasa Furniture</p>
+                            </div>
+                        </a>
+
+                        {{-- Culinary / Martabak Jawara --}}
+                        <a href="{{ route('martabak-jawara') }}"
+                           class="partner-pill-card partner-order-culinary service-card"
+                           style="background-color: #fff1f2; border-color: #fecdd3;">
+                            <div class="partner-pill-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M3.5 9.5L5.2 4.5H18.8L20.5 9.5H3.5Z" fill="#ef4444"/>
+                                    <path d="M3.5 9.5C3.5 10.9 4.6 12 6 12C7.4 12 8.5 10.9 8.5 9.5C8.5 10.9 9.6 12 11 12C12.4 12 13.5 10.9 13.5 9.5C13.5 10.9 14.6 12 16 12C17.4 12 18.5 10.9 18.5 9.5C18.5 10.9 19.6 12 20.5 12" stroke="#b91c1c" stroke-width="1.4"/>
+                                    <rect x="5" y="12" width="14" height="7.5" rx="1.2" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>
+                                    <rect x="8.5" y="14" width="7" height="3.5" rx="0.6" fill="#f59e0b"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="partner-pill-title">Culinary</p>
+                                <p class="partner-pill-sub">Martabak Jawara</p>
+                            </div>
+                        </a>
+
+                        {{-- Laundry / LKClean (Mobile order #1) --}}
+                        <a href="{{ route('laundry-sepatu') }}"
+                           class="partner-pill-card partner-order-laundry service-card"
+                           style="background-color: #eef9ff; border-color: #bae6fd;">
+                            <div class="partner-pill-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M3.5 15.5L6.5 9.5L10.5 11.5L13 8.5C14.8 11.2 17 12.6 20 13.2C20.8 13.4 21 14.3 21 15.5V17.5H3.5V15.5Z" fill="#0284c7"/>
+                                    <rect x="3" y="17" width="18" height="2.4" rx="1" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.1"/>
+                                    <circle cx="6.5" cy="5.5" r="1.4" fill="#38bdf8"/>
+                                    <circle cx="10" cy="4.2" r="1" fill="#06b6d4"/>
+                                    <circle cx="18" cy="6.2" r="1.2" fill="#38bdf8"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <p class="partner-pill-title">Laundry</p>
+                                    <span style="color: #dc2626; background-color: #fee2e2; border: 1px solid #fecaca; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 9999px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3;">Baru</span>
+                                </div>
+                                <p class="partner-pill-sub">Laundry Sepatu</p>
+                            </div>
+                        </a>
+
+                        {{-- E-waste / Limbah Elektronik (Mobile order #2) --}}
+                        <a href="{{ route('limbah-elektronik') }}"
+                           class="partner-pill-card partner-order-ewaste service-card"
+                           style="background-color: #effdf5; border-color: #bbf7d0;">
+                            <div class="partner-pill-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 3.5L15.2 9H8.8L12 3.5Z" fill="#16a34a"/>
+                                    <path d="M5.5 13L8.7 18.5H3.2L5.5 13Z" fill="#22c55e"/>
+                                    <path d="M18.5 13L20.8 18.5H15.3L18.5 13Z" fill="#15803d"/>
+                                    <circle cx="12" cy="13.2" r="3.4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="partner-pill-title">E-waste</p>
+                                <p class="partner-pill-sub">Limbah Elektronik</p>
+                            </div>
+                        </a>
+
+                        {{-- Website / Jasa Website --}}
+                        <a href="{{ route('jasa-website') }}"
+                           class="partner-pill-card partner-order-website service-card"
+                           style="background-color: #f5f3ff; border-color: #ddd6fe;">
+                            <div class="partner-pill-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="8.5" stroke="#4f46e5" stroke-width="1.9"/>
+                                    <ellipse cx="12" cy="12" rx="4" ry="8.5" stroke="#6366f1" stroke-width="1.6"/>
+                                    <path d="M4 12H20M5.5 8H18.5M5.5 16H18.5" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="partner-pill-title">Website</p>
+                                <p class="partner-pill-sub">Jasa Website</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <button type="button" id="partnerStripNext" class="partner-scroll-btn partner-scroll-next" aria-label="Geser layanan ke kanan">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -879,12 +936,9 @@
             @else
             <div class="katalog-header-row">
                 <div class="min-w-0">
-                    <h2 class="text-lg sm:text-2xl font-black text-gray-900 font-montserrat tracking-tight leading-tight">
+                    <h2 class="text-base sm:text-lg font-black text-gray-900 font-montserrat tracking-tight leading-tight">
                         Laptop Pilihan <span class="text-brand-600">Untukmu</span>
                     </h2>
-                    <p class="text-gray-500 text-xs mt-0.5">
-                        Unit terlaris yang sudah lolos uji QC ketat LKTech
-                    </p>
                 </div>
                 <a href="{{ route('katalog.index', ['category_id' => 1]) }}"
                    class="inline-flex items-center gap-1 text-brand-600 hover:text-brand-700 font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors">
@@ -1564,6 +1618,29 @@
             requestIdleCallback(initVideoObserver);
         } else {
             window.addEventListener('load', initVideoObserver);
+        }
+
+        const partnerGrid = document.getElementById('partnerStripGrid');
+        const prevBtn = document.getElementById('partnerStripPrev');
+        const nextBtn = document.getElementById('partnerStripNext');
+
+        if (partnerGrid && prevBtn && nextBtn) {
+            const updateArrowEdges = () => {
+                const maxScroll = Math.max(0, partnerGrid.scrollWidth - partnerGrid.clientWidth);
+                prevBtn.classList.toggle('is-edge', partnerGrid.scrollLeft <= 6);
+                nextBtn.classList.toggle('is-edge', partnerGrid.scrollLeft >= maxScroll - 6);
+            };
+
+            prevBtn.addEventListener('click', () => {
+                partnerGrid.scrollBy({ left: -170, behavior: 'smooth' });
+            });
+            nextBtn.addEventListener('click', () => {
+                partnerGrid.scrollBy({ left: 170, behavior: 'smooth' });
+            });
+
+            partnerGrid.addEventListener('scroll', updateArrowEdges, { passive: true });
+            window.addEventListener('resize', updateArrowEdges);
+            updateArrowEdges();
         }
     })();
     </script>
