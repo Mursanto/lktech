@@ -25,7 +25,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="LKClean – Jasa Cuci &amp; Laundry Sepatu Bogor | LKTech">
-    <meta name="twitter:description" content="Cuci sepatu profesional mulai Rp 25.000 di Tanah Sereal, Bogor. Gratis pickup &amp; delivery radius < 2 km.">
+    <meta name="twitter:description" content="Cuci sepatu profesional mulai Rp 30.000 di Tanah Sereal, Bogor. Gratis pickup &amp; delivery radius < 2 km.">
     <meta name="twitter:image" content="{{ asset('images/lkclean/logo-lkclean.webp') }}">
 
     <!-- Favicon -->
@@ -45,7 +45,7 @@
                     'logo' => asset('images/lkclean/logo-lkclean.webp'),
                     'image' => asset('images/lkclean/logo-lkclean.webp'),
                     'telephone' => '+628567354046',
-                    'priceRange' => 'Rp 10.000 - Rp 55.000',
+                    'priceRange' => 'Rp 10.000 - Rp 60.000',
                     'parentOrganization' => [
                         '@type' => 'Organization',
                         'name' => 'LKTech Indonesia',
@@ -75,10 +75,10 @@
                         '@type' => 'OfferCatalog',
                         'name' => 'Layanan Cuci & Perawatan Sepatu LKClean',
                         'itemListElement' => [
-                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '25000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Easy Clean', 'description' => 'Cuci sandal, slip-on, dan flat shoes']],
-                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '30000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Basic Clean', 'description' => 'Cuci upper & midsole untuk kotoran ringan sampai sedang']],
-                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '45000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Deep Clean', 'description' => 'Cuci detail menyeluruh upper, midsole, outsole & insole untuk kotoran berat dan bau']],
-                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '55000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Premium Clean', 'description' => 'Extra deep clean & detailing dengan anti-bakteri + parfum refresher']],
+                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '30000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Easy Clean', 'description' => 'Cuci sandal, slip-on, dan flat shoes']],
+                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '35000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Basic Clean', 'description' => 'Cuci upper & midsole untuk kotoran ringan sampai sedang']],
+                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '50000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Deep Clean', 'description' => 'Cuci detail menyeluruh upper, midsole, outsole & insole untuk kotoran berat dan bau']],
+                            ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '60000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Premium Clean', 'description' => 'Extra deep clean & detailing dengan anti-bakteri + parfum refresher']],
                             ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '15000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Express 1 Hari', 'description' => 'Tambahan layanan kilat selesai dalam 1 hari']],
                             ['@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => '15000', 'itemOffered' => ['@type' => 'Service', 'name' => 'Leather & Suede Treatment', 'description' => 'Perawatan khusus bahan kulit & suede agar tetap lembut']],
                         ],
@@ -796,8 +796,8 @@
             $packages = [
                 [
                     'name' => 'Easy Clean',
-                    'original_price' => 'Rp 35.000',
-                    'price' => 'Rp 25.000',
+                    'original_price' => 'Rp 40.000',
+                    'price' => 'Rp 30.000',
                     'unit' => '/ pasang',
                     'img' => 'images/lkclean/hero-before-after.webp',
                     'w' => 720,
@@ -809,8 +809,8 @@
                 ],
                 [
                     'name' => 'Basic Clean',
-                    'original_price' => 'Rp 40.000',
-                    'price' => 'Rp 30.000',
+                    'original_price' => 'Rp 45.000',
+                    'price' => 'Rp 35.000',
                     'unit' => '/ pasang',
                     'img' => 'images/lkclean/svc-basic.webp',
                     'w' => 640,
@@ -822,8 +822,8 @@
                 ],
                 [
                     'name' => 'Deep Clean',
-                    'original_price' => 'Rp 55.000',
-                    'price' => 'Rp 45.000',
+                    'original_price' => 'Rp 60.000',
+                    'price' => 'Rp 50.000',
                     'unit' => '/ pasang',
                     'img' => 'images/lkclean/svc-deep.webp',
                     'w' => 640,
@@ -835,8 +835,8 @@
                 ],
                 [
                     'name' => 'Premium Clean',
-                    'original_price' => 'Rp 65.000',
-                    'price' => 'Rp 55.000',
+                    'original_price' => 'Rp 70.000',
+                    'price' => 'Rp 60.000',
                     'unit' => '/ pasang',
                     'img' => 'images/lkclean/svc-premium.webp',
                     'w' => 640,
@@ -1104,19 +1104,19 @@
                 <div class="container-lk px-4 sm:px-6 lg:px-8">
                     <div class="ticker-lkclean py-2 sm:py-2.5 overflow-hidden">
                         <div class="ticker-inner inline-block font-bold text-xs sm:text-sm tracking-wide">
-                            <span class="mx-6">👟 Promo Easy Clean Rp 25.000</span>
-                            <span class="mx-6">✨ Basic Clean Rp 30.000</span>
-                            <span class="mx-6">🔥 Deep Clean Rp 45.000 (Favorit!)</span>
-                            <span class="mx-6">💎 Premium Clean Rp 55.000</span>
+                            <span class="mx-6">👟 Promo Easy Clean Rp 30.000</span>
+                            <span class="mx-6">✨ Basic Clean Rp 35.000</span>
+                            <span class="mx-6">🔥 Deep Clean Rp 50.000 (Favorit!)</span>
+                            <span class="mx-6">💎 Premium Clean Rp 60.000</span>
                             <span class="mx-6">⚡ Express 1 Hari +Rp 15.000</span>
                             <span class="mx-6">🧴 Lem Sepatu Rp 10.000 – Rp 20.000</span>
                             <span class="mx-6">👞 Leather &amp; Suede Treatment +Rp 15.000</span>
                             <span class="mx-6">🛵 Gratis Pickup &amp; Delivery &lt; 2 km (Tanah Sereal, Bogor)</span>
                             {{-- Duplicate for seamless marquee --}}
-                            <span class="mx-6">👟 Promo Easy Clean Rp 25.000</span>
-                            <span class="mx-6">✨ Basic Clean Rp 30.000</span>
-                            <span class="mx-6">🔥 Deep Clean Rp 45.000 (Favorit!)</span>
-                            <span class="mx-6">💎 Premium Clean Rp 55.000</span>
+                            <span class="mx-6">👟 Promo Easy Clean Rp 30.000</span>
+                            <span class="mx-6">✨ Basic Clean Rp 35.000</span>
+                            <span class="mx-6">🔥 Deep Clean Rp 50.000 (Favorit!)</span>
+                            <span class="mx-6">💎 Premium Clean Rp 60.000</span>
                             <span class="mx-6">⚡ Express 1 Hari +Rp 15.000</span>
                             <span class="mx-6">🧴 Lem Sepatu Rp 10.000 – Rp 20.000</span>
                             <span class="mx-6">👞 Leather &amp; Suede Treatment +Rp 15.000</span>
@@ -1618,7 +1618,7 @@
                     {{-- Kalkulator Estimasi & Order Cepat --}}
                     <div x-data="{
                             pkgName: 'Deep Clean',
-                            pkgPrice: 45000,
+                            pkgPrice: 50000,
                             qty: 1,
                             express: false,
                             leather: false,
@@ -1662,33 +1662,33 @@
                         <div class="mb-4">
                             <label class="block font-bold text-gray-600 uppercase tracking-wider mb-1.5" style="font-size: 11px;">1. Pilih Paket Perawatan</label>
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" @click="pkgName = 'Easy Clean'; pkgPrice = 25000"
+                                <button type="button" @click="pkgName = 'Easy Clean'; pkgPrice = 30000"
                                         :style="pkgName === 'Easy Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
                                         class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
                                     <span class="block text-xs font-bold">Easy Clean</span>
-                                    <span class="block line-through opacity-60" style="font-size: 10px;">Rp 35.000</span>
-                                    <span class="block font-bold" style="font-size: 11px;">Rp 25.000 / psg</span>
-                                </button>
-                                <button type="button" @click="pkgName = 'Basic Clean'; pkgPrice = 30000"
-                                        :style="pkgName === 'Basic Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
-                                        class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
-                                    <span class="block text-xs font-bold">Basic Clean</span>
                                     <span class="block line-through opacity-60" style="font-size: 10px;">Rp 40.000</span>
                                     <span class="block font-bold" style="font-size: 11px;">Rp 30.000 / psg</span>
                                 </button>
-                                <button type="button" @click="pkgName = 'Deep Clean'; pkgPrice = 45000"
+                                <button type="button" @click="pkgName = 'Basic Clean'; pkgPrice = 35000"
+                                        :style="pkgName === 'Basic Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
+                                        class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
+                                    <span class="block text-xs font-bold">Basic Clean</span>
+                                    <span class="block line-through opacity-60" style="font-size: 10px;">Rp 45.000</span>
+                                    <span class="block font-bold" style="font-size: 11px;">Rp 35.000 / psg</span>
+                                </button>
+                                <button type="button" @click="pkgName = 'Deep Clean'; pkgPrice = 50000"
                                         :style="pkgName === 'Deep Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
                                         class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
                                     <span class="block text-xs font-bold">Deep Clean ★</span>
-                                    <span class="block line-through opacity-60" style="font-size: 10px;">Rp 55.000</span>
-                                    <span class="block font-bold" style="font-size: 11px;">Rp 45.000 / psg</span>
+                                    <span class="block line-through opacity-60" style="font-size: 10px;">Rp 60.000</span>
+                                    <span class="block font-bold" style="font-size: 11px;">Rp 50.000 / psg</span>
                                 </button>
-                                <button type="button" @click="pkgName = 'Premium Clean'; pkgPrice = 55000"
+                                <button type="button" @click="pkgName = 'Premium Clean'; pkgPrice = 60000"
                                         :style="pkgName === 'Premium Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
                                         class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
                                     <span class="block text-xs font-bold">Premium Clean</span>
-                                    <span class="block line-through opacity-60" style="font-size: 10px;">Rp 65.000</span>
-                                    <span class="block font-bold" style="font-size: 11px;">Rp 55.000 / psg</span>
+                                    <span class="block line-through opacity-60" style="font-size: 10px;">Rp 70.000</span>
+                                    <span class="block font-bold" style="font-size: 11px;">Rp 60.000 / psg</span>
                                 </button>
                             </div>
                         </div>
