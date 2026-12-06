@@ -103,6 +103,15 @@
             background-color: #f8fafc;
         }
 
+        .jw-cta-card {
+            background:
+                radial-gradient(circle at 88% 25%, rgba(20, 184, 166, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 12% 75%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
+                linear-gradient(125deg, #f0f7ff 0%, #effcf9 54%, #e6faf3 100%);
+            border: 1px solid rgba(165, 243, 252, 0.85);
+            box-shadow: 0 12px 28px -14px rgba(14, 116, 144, 0.16);
+        }
+
         /* Interactive Device Mockup Stage */
         .jw-device-stage {
             position: relative;
@@ -1006,22 +1015,27 @@
         </div>
 
         <!-- CTA Section -->
-        <div class="bg-brand-600 py-10 md:py-12 relative overflow-hidden">
-            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white rounded-full blur-[150px] opacity-10"></div>
-            
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 flex flex-col items-center">
-                <h2 class="text-[22px] sm:text-3xl md:text-4xl font-black text-white font-montserrat mb-3 md:mb-6 tracking-tight leading-[1.2] max-w-md md:max-w-none mx-auto">
-                    Siap Membawa Bisnis Anda<br>ke Level Selanjutnya?
-                </h2>
-                <p class="text-brand-100 text-xs md:text-lg mb-6 md:mb-10 max-w-2xl mx-auto leading-relaxed px-2">
-                    Jangan biarkan kompetitor mendahului Anda. Mari ciptakan website profesional yang meningkatkan kredibilitas dan penjualan hari ini juga!
-                </p>
-                <a href="https://wa.me/628567354046?text=Halo%20LKtech,%20saya%20ingin%20konsultasi%20mengenai%20Jasa%20Pembuatan%20Website." target="_blank" class="inline-flex items-center justify-center gap-1.5 md:gap-2 px-6 py-3 md:px-10 md:py-4 bg-white text-brand-600 hover:bg-gray-50 hover:text-brand-700 rounded-full font-black text-sm md:text-lg transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
-                    <i class='bx bxl-whatsapp text-lg md:text-2xl'></i> Hubungi Tim Kami
-                </a>
+        <section class="bg-white py-6 md:py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto jw-cta-card rounded-2xl px-5 py-6 md:px-9 md:py-7 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+                    <div class="max-w-2xl">
+                        <h2 class="text-lg sm:text-xl md:text-2xl font-black text-slate-900 font-montserrat mb-1.5 tracking-tight leading-snug">
+                            Siap Membawa Bisnis Anda
+                            <span class="bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 bg-clip-text text-transparent">ke Level Selanjutnya?</span>
+                        </h2>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                            Jangan biarkan kompetitor mendahului Anda. Mari ciptakan website profesional yang meningkatkan kredibilitas dan penjualan hari ini juga!
+                        </p>
+                    </div>
+                    <a href="https://wa.me/628567354046?text=Halo%20LKtech,%20saya%20ingin%20konsultasi%20mengenai%20Jasa%20Pembuatan%20Website."
+                       target="_blank"
+                       class="jw-btn-primary shrink-0 whitespace-nowrap !px-6 !py-3 text-sm">
+                        <i class='bx bxl-whatsapp text-lg'></i>
+                        <span>Hubungi Tim Kami</span>
+                    </a>
+                </div>
             </div>
-        </div>
+        </section>
     </main>
 
 
