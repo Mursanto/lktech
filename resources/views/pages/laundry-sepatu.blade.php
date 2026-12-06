@@ -160,7 +160,7 @@
 
         .hero-inner {
             padding-top: 1.75rem;
-            padding-bottom: 4.5rem;
+            padding-bottom: 4.85rem;
         }
         @media (min-width: 768px) {
             .hero-inner {
@@ -213,11 +213,20 @@
             color: #ffffff;
         }
 
+        .ticker-floating-wrap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 12px;
+            z-index: 20;
+        }
         .ticker-lkclean {
-            background: linear-gradient(90deg, #003b8e 0%, #0891b2 50%, #003b8e 100%);
+            background: linear-gradient(90deg, rgba(0, 34, 88, 0.78) 0%, rgba(4, 96, 136, 0.78) 50%, rgba(0, 34, 88, 0.78) 100%);
             color: #ffffff;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(103, 232, 249, 0.34);
+            border-radius: 9999px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 28px rgba(0, 14, 38, 0.35);
         }
         @keyframes tickerClean {
             0%   { transform: translateX(0); }
@@ -344,42 +353,105 @@
             color: #67e8f9;
         }
 
-        /* Hero 3-Column Layout: Left Text | Center Logo | Right Policy Box */
+        /* Hero 3-Zone Mockup Layout: Left Copy | Center 2-Row Slideshow | Right Runner Copy */
         .hero-3col {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.5rem;
-            align-items: stretch;
+            gap: 0.7rem;
+            align-items: center;
+        }
+        @media (min-width: 640px) {
+            .hero-3col { gap: 1.15rem; }
         }
         @media (min-width: 1024px) {
             .hero-3col {
-                grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1.15fr);
-                gap: 1.5rem;
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr) minmax(0, 0.68fr);
+                gap: 1.75rem;
+            }
+        }
+
+        .hero-runner-bg {
+            display: none;
+        }
+        .hero-runner-copy {
+            display: none;
+        }
+        .hero-runner-mobile-card {
+            display: flex;
+            position: relative;
+            align-items: center;
+            border-radius: 1rem;
+            overflow: hidden;
+            padding: 0.75rem 0.9rem;
+            background: linear-gradient(135deg, rgba(2, 23, 58, 0.78), rgba(4, 62, 128, 0.68));
+            border: 1px solid rgba(103, 232, 249, 0.28);
+            box-shadow: 0 12px 24px rgba(0, 14, 38, 0.28);
+        }
+        @media (min-width: 1024px) {
+            .hero-runner-bg {
+                display: block;
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: 42%;
+                z-index: 1;
+                pointer-events: none;
+                overflow: hidden;
+            }
+            .hero-runner-bg img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 42%;
+                -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 20%, #000000 44%);
+                mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 20%, #000000 44%);
+            }
+            .hero-runner-bg-tint {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, rgba(0, 42, 98, 0.6) 0%, rgba(0, 22, 56, 0.35) 45%, rgba(0, 18, 46, 0.48) 100%);
+            }
+            .hero-runner-copy {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 0.5rem 0.25rem;
+            }
+            .hero-runner-mobile-card {
+                display: none;
             }
         }
 
         /* Mobile-only Hero & CTA Simplification (desktop untouched) */
         .hero-top-badge { display: none; }
+        .hero-desc-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        @media (min-width: 1024px) {
+            .hero-desc-justify {
+                text-align: left;
+            }
+        }
         @media (min-width: 768px) {
             .hero-top-badge { display: inline-flex; }
         }
 
         .hero-cta-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.5rem;
-            width: 100%;
-            margin-bottom: 0.85rem;
+            display: none;
         }
         .hero-cta-row a {
-            padding: 0.62rem 0.5rem !important;
-            font-size: clamp(0.68rem, 3.1vw, 0.78rem);
+            padding: 0.65rem 1.25rem !important;
+            font-size: 0.875rem;
             white-space: nowrap;
             justify-content: center;
-            gap: 0.35rem;
-            width: 100%;
+            gap: 0.5rem;
+            width: auto;
         }
-        @media (min-width: 640px) {
+        @media (min-width: 768px) {
             .hero-cta-row {
                 display: flex;
                 flex-wrap: wrap;
@@ -388,24 +460,154 @@
                 gap: 0.75rem;
                 margin-bottom: 1rem;
             }
-            .hero-cta-row a {
-                padding: 0.65rem 1.25rem !important;
-                font-size: 0.875rem;
-                width: auto;
-                gap: 0.5rem;
-            }
         }
         @media (min-width: 1024px) {
             .hero-cta-row { justify-content: flex-start; }
         }
 
-        .hero-features-desktop { display: none; }
+        .hero-features-desktop {
+            display: none;
+            gap: 10px 14px;
+        }
+        .hero-slideshow-col {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .hero-features-desktop { display: flex; }
+            .hero-slideshow-col { display: block; }
+        }
         .hero-features-mobile {
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-            flex: 1;
+            display: none;
+        }
+        .hero-slider-wrap {
+            width: 100%;
             min-width: 0;
+            background: rgba(2, 23, 58, 0.45);
+            border: 1px solid rgba(103, 232, 249, 0.28);
+            border-radius: 1.35rem;
+            padding: 0.7rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 44px rgba(0, 14, 38, 0.35);
+        }
+        @media (min-width: 640px) {
+            .hero-slider-wrap {
+                padding: 0.95rem;
+                border-radius: 1.5rem;
+            }
+        }
+        .hero-slider-viewport {
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .hero-slider-track {
+            display: flex;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .hero-slide-page {
+            min-width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+        }
+        @media (min-width: 640px) {
+            .hero-slide-page {
+                gap: 0.85rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-slider-wrap {
+                background: transparent;
+                border: none;
+                padding: 0;
+                box-shadow: none;
+                backdrop-filter: none;
+            }
+            .hero-slide-page {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+        }
+        .hero-slide-card {
+            position: relative;
+            display: block;
+            border-radius: 1rem;
+            overflow: hidden;
+            height: 175px;
+            border: 1.5px solid rgba(103, 232, 249, 0.45);
+            background-color: #ffffff;
+            box-shadow: 0 14px 30px rgba(0, 14, 38, 0.28);
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+        .hero-slide-card:hover {
+            border-color: rgba(103, 232, 249, 0.85);
+        }
+        @media (min-width: 640px) {
+            .hero-slide-card { height: 225px; }
+        }
+        @media (min-width: 1024px) {
+            .hero-slide-card { height: 168px; border-radius: 1.15rem; }
+        }
+        .hero-slide-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hero-slide-card:hover img {
+            transform: scale(1.06);
+        }
+        .hero-slide-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 18, 51, 0) 0%, rgba(0, 18, 51, 0) 45%, rgba(0, 18, 51, 0.56) 68%, rgba(0, 15, 42, 0.92) 100%);
+            pointer-events: none;
+        }
+        .hero-slide-info {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 0.6rem 0.65rem;
+            z-index: 5;
+        }
+        @media (min-width: 640px) {
+            .hero-slide-info { padding: 0.7rem 0.9rem; }
+        }
+        .hero-slide-desc {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-size: 10.5px;
+            color: #e0f2fe;
+        }
+        .hero-slide-nav-btn {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .hero-slide-nav-btn:hover {
+            background-color: rgba(34, 211, 238, 0.35);
+        }
+        .hero-slide-badge {
+            font-size: 8px;
+            padding: 2px 6px;
+        }
+        @media (min-width: 640px) {
+            .hero-slide-badge {
+                font-size: 9px;
+                padding: 2px 9px;
+            }
         }
         .hero-logo-stage {
             display: flex;
@@ -436,8 +638,11 @@
 
         @media (max-width: 639px) {
             .hero-inner {
-                padding-top: 1.15rem;
+                padding-top: 0.9rem;
                 padding-bottom: 4.1rem;
+            }
+            .ticker-floating-wrap {
+                bottom: 10px;
             }
             .logo-box-lk {
                 width: 124px;
@@ -469,28 +674,6 @@
                 letter-spacing: 0.01em !important;
                 white-space: nowrap;
             }
-            .stats-card {
-                padding: 0.65rem 0.7rem !important;
-                gap: 0.5rem !important;
-            }
-            .stats-icon {
-                width: 2.15rem !important;
-                height: 2.15rem !important;
-                font-size: 1.15rem !important;
-                border-radius: 0.625rem !important;
-            }
-            .stats-title {
-                font-size: clamp(0.72rem, 3.1vw, 0.82rem) !important;
-                line-height: 1.2 !important;
-                white-space: nowrap;
-            }
-            .stats-sub {
-                font-size: clamp(0.62rem, 2.5vw, 0.7rem) !important;
-                line-height: 1.25 !important;
-                white-space: normal !important;
-                overflow: visible !important;
-                text-overflow: clip !important;
-            }
             .policy-grid {
                 gap: 0.5rem !important;
             }
@@ -518,8 +701,11 @@
             .hero-features-mobile { display: none; }
             .hero-logo-stage {
                 justify-content: center;
-                padding-top: 0.75rem;
-                padding-bottom: 0.75rem;
+                padding: 0.75rem 1rem 0.75rem 0;
+            }
+            .logo-box-lk {
+                width: 250px;
+                height: 250px;
             }
         }
 
@@ -528,6 +714,21 @@
             grid-template-columns: 1.14fr 0.96fr;
             gap: 0.5rem;
             width: 100%;
+        }
+        .layanan-section-tight {
+            padding-top: 0.15rem;
+            padding-bottom: 2.5rem;
+        }
+        @media (min-width: 640px) {
+            .layanan-section-tight {
+                padding-top: 0.5rem;
+                padding-bottom: 3.25rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .layanan-subtitle-1line {
+                white-space: nowrap;
+            }
         }
         .cta-btn-row a {
             padding: 0.65rem 0.45rem !important;
@@ -590,10 +791,79 @@
 
     <main class="flex-grow w-full pb-20 md:pb-0 overflow-x-hidden">
 
+        {{-- Data Paket Utama (dibagikan antara Hero Slideshow & Section Layanan) --}}
+        @php
+            $packages = [
+                [
+                    'name' => 'Easy Clean',
+                    'original_price' => 'Rp 35.000',
+                    'price' => 'Rp 25.000',
+                    'unit' => '/ pasang',
+                    'img' => 'images/lkclean/hero-before-after.webp',
+                    'w' => 720,
+                    'h' => 540,
+                    'desc' => 'Untuk sandal, slip-on, dan flat shoes.',
+                    'features' => ['1x proses cuci menyeluruh', 'Estimasi siap dalam 3 hari'],
+                    'featured' => false,
+                    'badge' => null,
+                ],
+                [
+                    'name' => 'Basic Clean',
+                    'original_price' => 'Rp 40.000',
+                    'price' => 'Rp 30.000',
+                    'unit' => '/ pasang',
+                    'img' => 'images/lkclean/svc-basic.webp',
+                    'w' => 640,
+                    'h' => 640,
+                    'desc' => 'Untuk kotoran ringan sampai sedang.',
+                    'features' => ['1–2x cuci upper & midsole', 'Estimasi siap dalam 3 hari'],
+                    'featured' => false,
+                    'badge' => null,
+                ],
+                [
+                    'name' => 'Deep Clean',
+                    'original_price' => 'Rp 55.000',
+                    'price' => 'Rp 45.000',
+                    'unit' => '/ pasang',
+                    'img' => 'images/lkclean/svc-deep.webp',
+                    'w' => 640,
+                    'h' => 640,
+                    'desc' => 'Kotoran berat, noda membandel, dan bau.',
+                    'features' => ['3–4x cuci detail menyeluruh', 'Noda & bau hilang tuntas', 'Upper, midsole, outsole & insole'],
+                    'featured' => true,
+                    'badge' => 'Paling Dicari',
+                ],
+                [
+                    'name' => 'Premium Clean',
+                    'original_price' => 'Rp 65.000',
+                    'price' => 'Rp 55.000',
+                    'unit' => '/ pasang',
+                    'img' => 'images/lkclean/svc-premium.webp',
+                    'w' => 640,
+                    'h' => 640,
+                    'desc' => 'Extra deep clean untuk sepatu kesayangan.',
+                    'features' => ['Extra deep clean & detailing', 'Anti-bakteri + parfum refresher'],
+                    'featured' => false,
+                    'badge' => 'Terlengkap',
+                ],
+            ];
+            $packageSlides = array_chunk($packages, 2);
+        @endphp
+
         {{-- ─── HERO SECTION ─── --}}
         <section class="hero-lkclean flex items-center relative">
             <div class="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-25 pointer-events-none" style="background-color: #22d3ee;"></div>
             <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none" style="background-color: #3b82f6;"></div>
+
+            {{-- Right-Side Blended Runner Photo (Desktop) --}}
+            <div class="hero-runner-bg">
+                <img src="{{ asset('images/lkclean/hero-runners.webp') }}"
+                     alt="Lari Lebih Jauh, Sepatu Tetap Bersih – LKClean"
+                     width="720" height="964"
+                     fetchpriority="high"
+                     decoding="async">
+                <div class="hero-runner-bg-tint"></div>
+            </div>
 
             <div class="container-lk px-4 sm:px-6 lg:px-8 relative z-10 hero-inner">
                 <div class="hero-3col">
@@ -618,9 +888,10 @@
                                 Shoes Laundry Be Happy — Bersih, Wangi &amp; Terawat
                             </p>
 
-                            <p class="text-xs sm:text-sm leading-relaxed mb-4 max-w-lg mx-auto lg:mx-0" style="color: rgba(255,255,255,0.92);">
+                            <p class="hero-desc-justify text-xs sm:text-sm leading-relaxed mb-1 md:mb-4 max-w-2xl mx-auto lg:mx-0" style="color: rgba(255,255,255,0.92);">
                                 Kami cuci, rawat sesuai karakter material sepatu, dan antar kembali sepatu kesayanganmu.
-                                Bersih, wangi, bebas bakteri, dengan standar perawatan profesional dari <strong>LKClean – LKTech Indonesia</strong>.
+                                Bersih, wangi, bebas bakteri, dengan standar perawatan profesional dari <strong>LKClean – LKTech Indonesia</strong> —
+                                dilengkapi <strong>jaminan garansi layanan</strong>.
                             </p>
                         </div>
 
@@ -648,280 +919,232 @@
                         </div>
                     </div>
 
-                    {{-- Tengah: Logo LKClean (+ Info Melayang di Kanan pada Mobile) --}}
-                    <div class="hero-logo-stage">
-                        <div class="relative logo-float bg-white rounded-3xl p-3 shadow-2xl flex items-center justify-center logo-box-lk">
-                            <img src="{{ asset('images/lkclean/logo-lkclean.webp') }}"
-                                 alt="Logo LKClean Shoes Laundry Be Happy"
-                                 width="460" height="460"
-                                 fetchpriority="high"
-                                 class="w-full h-full object-contain">
+                    {{-- Kanan: Slideshow Showcase Layanan (Per 2 Gambar, Info di Atas Foto) --}}
+                    <div class="hero-slideshow-col w-full min-w-0"
+                         x-data="{
+                             activeSlide: 0,
+                             totalSlides: {{ count($packageSlides) }},
+                             paused: false,
+                             timer: null,
+                             start() {
+                                 this.timer = setInterval(() => {
+                                     if (!this.paused) {
+                                         this.activeSlide = (this.activeSlide + 1) % this.totalSlides;
+                                     }
+                                 }, 4200);
+                             },
+                             prev() { this.activeSlide = (this.activeSlide - 1 + this.totalSlides) % this.totalSlides; },
+                             next() { this.activeSlide = (this.activeSlide + 1) % this.totalSlides; }
+                         }"
+                         x-init="start()"
+                         @mouseenter="paused = true"
+                         @mouseleave="paused = false">
 
-                            {{-- Badge Sudut Kiri Atas --}}
-                            <div class="badge-hero-red absolute font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1 whitespace-nowrap"
-                                 style="top: -13px; left: -10px; z-index: 20; font-size: 11px;">
-                                <i class='bx bxs-star'></i> Kinclong Seperti Baru!
+                        <div class="hero-slider-wrap">
+                            {{-- Header Bar Slideshow --}}
+                            <div class="flex items-center justify-between gap-2 mb-2.5 px-1">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #22d3ee;"></span>
+                                    <span class="font-montserrat font-extrabold text-white uppercase tracking-wider truncate" style="font-size: 11px;">
+                                        Pilih Perawatan Sepatumu
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="text-xs font-bold mr-1" style="color: #a5f3fc; font-size: 11px;" x-text="(activeSlide + 1) + ' / ' + totalSlides"></span>
+                                    <button type="button" @click="prev()" aria-label="Slide sebelumnya" class="hero-slide-nav-btn">
+                                        <i class='bx bx-chevron-left text-base'></i>
+                                    </button>
+                                    <button type="button" @click="next()" aria-label="Slide berikutnya" class="hero-slide-nav-btn">
+                                        <i class='bx bx-chevron-right text-base'></i>
+                                    </button>
+                                </div>
                             </div>
 
-                            {{-- Badge Sudut Kiri Bawah --}}
-                            <div class="badge-hero-green absolute font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1 whitespace-nowrap"
-                                 style="bottom: -13px; left: -10px; z-index: 20; font-size: 11px;">
-                                <i class='bx bx-cycling'></i> Gratis Jemput &lt; 2 km
+                            {{-- Slider Viewport (Per 2 Gambar) --}}
+                            <div class="hero-slider-viewport">
+                                <div class="hero-slider-track" :style="'transform: translateX(-' + (activeSlide * 100) + '%)'">
+                                    @foreach($packageSlides as $sIdx => $slideGroup)
+                                    <div class="hero-slide-page">
+                                        @foreach($slideGroup as $pkg)
+                                        <a href="#layanan" class="hero-slide-card group">
+                                            <img src="{{ asset($pkg['img']) }}"
+                                                 alt="{{ $pkg['name'] }} LKClean"
+                                                 width="{{ $pkg['w'] }}" height="{{ $pkg['h'] }}"
+                                                 @if($sIdx === 0) fetchpriority="high" @else loading="lazy" @endif
+                                                 decoding="async">
+                                            <div class="hero-slide-scrim"></div>
+
+                                            {{-- Badge Kiri Atas & Promo Kanan Atas --}}
+                                            @if($pkg['badge'])
+                                            <span class="hero-slide-badge absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 font-extrabold uppercase tracking-wider rounded-full shadow"
+                                                  style="{{ $pkg['featured'] ? 'background-color: #22d3ee; color: #002255;' : 'background-color: #003b8e; color: #ffffff;' }}">
+                                                {{ $pkg['badge'] }}
+                                            </span>
+                                            @endif
+                                            <span class="hero-slide-badge absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10 font-extrabold uppercase rounded-full shadow"
+                                                  style="background-color: #fde047; color: #0f172a;">
+                                                Hemat 10rb
+                                            </span>
+
+                                            {{-- Info di Atas Gambar --}}
+                                            <div class="hero-slide-info">
+                                                <h3 class="font-montserrat font-black text-white leading-tight text-xs sm:text-base">
+                                                    {{ $pkg['name'] }}
+                                                </h3>
+                                                <div class="flex flex-wrap items-baseline gap-1.5 mt-0.5">
+                                                    <span class="line-through font-semibold" style="color: #93c5fd; font-size: 10px;">
+                                                        {{ $pkg['original_price'] }}
+                                                    </span>
+                                                    <span class="font-montserrat font-black text-sm sm:text-lg leading-none" style="color: #67e8f9;">
+                                                        {{ $pkg['price'] }}
+                                                    </span>
+                                                    <span style="color: #cbd5e1; font-size: 10px;">/ psg</span>
+                                                </div>
+                                                <p class="hero-slide-desc mt-1">
+                                                    {{ $pkg['desc'] }}
+                                                </p>
+                                            </div>
+                                        </a>
+                                        @endforeach
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            {{-- Dot Indicators --}}
+                            <div class="flex items-center justify-center gap-1.5 mt-2.5">
+                                @foreach($packageSlides as $sIdx => $slideGroup)
+                                <button type="button"
+                                        @click="activeSlide = {{ $sIdx }}"
+                                        aria-label="Slide {{ $sIdx + 1 }}"
+                                        class="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                                        :style="activeSlide === {{ $sIdx }} ? 'width: 24px; background-color: #22d3ee;' : 'width: 8px; background-color: rgba(255,255,255,0.3);'"></button>
+                                @endforeach
                             </div>
                         </div>
 
-                        {{-- Floating Info Pills (Kanan Logo pada Mobile) --}}
-                        <div class="hero-features-mobile">
-                            <div class="hero-float-pill">
-                                <i class='bx bxs-truck text-sm shrink-0' style="color: #67e8f9;"></i>
-                                <span>Gratis Pickup &lt; 2 km</span>
-                            </div>
-                            <div class="hero-float-pill hero-float-pill-d2">
-                                <i class='bx bx-time-five text-sm shrink-0' style="color: #67e8f9;"></i>
-                                <span>Reguler 3 Hari / Express 1 Hari</span>
-                            </div>
-                            <div class="hero-float-pill hero-float-pill-d3">
-                                <i class='bx bx-qr text-sm shrink-0' style="color: #67e8f9;"></i>
-                                <span>QRIS &amp; Invoice Digital</span>
+                        {{-- Logo LKClean disembunyikan sementara atas permintaan user --}}
+                        @if(false)
+                        <div class="hero-logo-stage">
+                            <div class="relative logo-float bg-white rounded-3xl p-3 shadow-2xl flex items-center justify-center logo-box-lk">
+                                <img src="{{ asset('images/lkclean/logo-lkclean.webp') }}"
+                                     alt="Logo LKClean Shoes Laundry Be Happy"
+                                     width="460" height="460"
+                                     fetchpriority="high"
+                                     class="w-full h-full object-contain">
+                                <div class="badge-hero-red absolute font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1 whitespace-nowrap"
+                                     style="top: -13px; left: -10px; z-index: 20; font-size: 11px;">
+                                    <i class='bx bxs-star'></i> Kinclong Seperti Baru!
+                                </div>
+                                <div class="badge-hero-green absolute font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1 whitespace-nowrap"
+                                     style="bottom: -13px; left: -10px; z-index: 20; font-size: 11px;">
+                                    <i class='bx bx-cycling'></i> Gratis Jemput &lt; 2 km
+                                </div>
                             </div>
                         </div>
+                        @endif
                     </div>
 
-                    {{-- Kanan: Tagline & Jaminan Layanan LKClean --}}
-                    <div class="flex">
-                        <div class="w-full h-full rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col justify-between"
-                             style="background-color: rgba(2, 23, 58, 0.55); border: 1px solid rgba(103, 232, 249, 0.25); backdrop-filter: blur(10px);">
-                            <div class="mb-3">
-                                <h2 class="hero-policy-title font-montserrat font-black text-base sm:text-lg text-white uppercase tracking-tight leading-tight mb-1">
-                                    Barangmu, Tanggung Jawab Kami
-                                </h2>
-                                <p class="leading-relaxed" style="color: #cbd5e1; font-size: 11px;">
-                                    LKClean merupakan layanan perawatan dan cuci sepatu profesional dari LKTech yang dirancang untuk memberikan kemudahan, kenyamanan, dan hasil yang maksimal.
+                    {{-- Kanan: Banner Motivasi di Atas Foto Lari (Desktop) & Mini Banner di Mobile --}}
+                    <div class="hero-runner-copy">
+                        <div class="inline-flex items-center gap-2 mb-3">
+                            <span class="w-9 h-9 rounded-full bg-white p-1 shadow-lg flex items-center justify-center shrink-0">
+                                <img src="{{ asset('images/lkclean/logo-lkclean-sm.webp') }}"
+                                     alt="LKClean"
+                                     width="36" height="36"
+                                     class="w-full h-full object-contain rounded-full">
+                            </span>
+                            <span class="font-montserrat font-black text-white text-2xl tracking-tight"
+                                  style="text-shadow: 0 2px 10px rgba(0,15,42,0.75);">
+                                LKClean
+                            </span>
+                        </div>
+                        <h2 class="font-montserrat font-black text-white text-2xl xl:text-3xl leading-tight mb-2"
+                            style="text-shadow: 0 3px 14px rgba(0,15,42,0.85);">
+                            Lari Lebih Jauh,<br>
+                            <span style="color: #a5f3fc;">Sepatu Tetap Bersih!</span>
+                        </h2>
+                        <p class="text-sm font-semibold" style="color: #e0f2fe; text-shadow: 0 2px 8px rgba(0,15,42,0.85);">
+                            Kembali Bersih Seperti Baru
+                        </p>
+                    </div>
+
+                    {{-- Mobile Mini Runner Banner (< 1024px) --}}
+                    <div class="hero-runner-mobile-card">
+                        <img src="{{ asset('images/lkclean/hero-runners.webp') }}"
+                             alt=""
+                             aria-hidden="true"
+                             loading="lazy"
+                             decoding="async"
+                             class="absolute right-0 top-0 bottom-0 h-full w-1/2 object-cover opacity-40 pointer-events-none"
+                             style="-webkit-mask-image: linear-gradient(90deg, transparent 0%, black 60%); mask-image: linear-gradient(90deg, transparent 0%, black 60%);">
+                        <div class="relative z-10 flex items-center gap-3 w-full">
+                            <span class="w-9 h-9 rounded-full bg-white p-1 shadow flex items-center justify-center shrink-0">
+                                <img src="{{ asset('images/lkclean/logo-lkclean-sm.webp') }}"
+                                     alt="LKClean"
+                                     width="36" height="36"
+                                     class="w-full h-full object-contain rounded-full">
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-montserrat font-black text-white text-xs sm:text-sm leading-tight">
+                                    Lari Lebih Jauh, Sepatu Tetap Bersih!
+                                </p>
+                                <p class="font-medium" style="font-size: 11px; color: #a5f3fc;">
+                                    LKClean &bull; Kembali Bersih Seperti Baru
                                 </p>
                             </div>
-
-                            <div class="policy-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {{-- 1. Garansi Cuci Ulang --}}
-                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
-                                     style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
-                                         style="background-color: #f59e0b; color: #111827;">
-                                        <i class='bx bx-check-shield'></i>
-                                    </div>
-                                    <div class="policy-content">
-                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                            Garansi Cuci Ulang
-                                        </h3>
-                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                            Jika hasilnya kurang memuaskan, kami tangani kembali tanpa biaya tambahan. *S&amp;K berlaku
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {{-- 2. Konsultasi Gratis --}}
-                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
-                                     style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
-                                         style="background-color: #f59e0b; color: #111827;">
-                                        <i class='bx bx-support'></i>
-                                    </div>
-                                    <div class="policy-content">
-                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                            Konsultasi Gratis
-                                        </h3>
-                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                            Dapatkan rekomendasi terbaik dari tim kami agar sepatu dirawat dengan metode paling tepat &amp; aman.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {{-- 3. Gratis Jemput & Antar (< 2 KM) --}}
-                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
-                                     style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
-                                         style="background-color: #f59e0b; color: #111827;">
-                                        <i class='bx bx-cycling'></i>
-                                    </div>
-                                    <div class="policy-content">
-                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                            Gratis Jemput &amp; Antar
-                                        </h3>
-                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                            Layanan antar jemput gratis hingga radius 2 KM dari workshop LKTech Tanah Sereal, Bogor.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {{-- 4. Jaminan Garansi Layanan --}}
-                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
-                                     style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
-                                         style="background-color: #f59e0b; color: #111827;">
-                                        <i class='bx bx-badge-check'></i>
-                                    </div>
-                                    <div class="policy-content">
-                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                            Jaminan Garansi Layanan
-                                        </h3>
-                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                            Dikerjakan profesional per bahan dengan standar kualitas LKClean &amp; invoice resmi LKTech.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
 
+                </div>
+            </div>
+
+            {{-- Floating Scrolling Ticker di Atas Background Hero --}}
+            <div class="ticker-floating-wrap">
+                <div class="container-lk px-4 sm:px-6 lg:px-8">
+                    <div class="ticker-lkclean py-2 sm:py-2.5 overflow-hidden">
+                        <div class="ticker-inner inline-block font-bold text-xs sm:text-sm tracking-wide">
+                            <span class="mx-6">👟 Promo Easy Clean Rp 25.000</span>
+                            <span class="mx-6">✨ Basic Clean Rp 30.000</span>
+                            <span class="mx-6">🔥 Deep Clean Rp 45.000 (Favorit!)</span>
+                            <span class="mx-6">💎 Premium Clean Rp 55.000</span>
+                            <span class="mx-6">⚡ Express 1 Hari +Rp 15.000</span>
+                            <span class="mx-6">🧴 Lem Sepatu Rp 10.000 – Rp 20.000</span>
+                            <span class="mx-6">👞 Leather &amp; Suede Treatment +Rp 15.000</span>
+                            <span class="mx-6">🛵 Gratis Pickup &amp; Delivery &lt; 2 km (Tanah Sereal, Bogor)</span>
+                            {{-- Duplicate for seamless marquee --}}
+                            <span class="mx-6">👟 Promo Easy Clean Rp 25.000</span>
+                            <span class="mx-6">✨ Basic Clean Rp 30.000</span>
+                            <span class="mx-6">🔥 Deep Clean Rp 45.000 (Favorit!)</span>
+                            <span class="mx-6">💎 Premium Clean Rp 55.000</span>
+                            <span class="mx-6">⚡ Express 1 Hari +Rp 15.000</span>
+                            <span class="mx-6">🧴 Lem Sepatu Rp 10.000 – Rp 20.000</span>
+                            <span class="mx-6">👞 Leather &amp; Suede Treatment +Rp 15.000</span>
+                            <span class="mx-6">🛵 Gratis Pickup &amp; Delivery &lt; 2 km (Tanah Sereal, Bogor)</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {{-- Bottom Wave --}}
-            <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none">
+            <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none" style="z-index: 15;">
                 <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
-                    <path d="M0 60L60 50C120 40 240 20 360 15C480 10 600 20 720 28C840 36 960 40 1080 38C1200 36 1320 28 1380 24L1440 20V60H0Z" fill="#003b8e"/>
+                    <path d="M0 60L60 50C120 40 240 20 360 15C480 10 600 20 720 28C840 36 960 40 1080 38C1200 36 1320 28 1380 24L1440 20V60H0Z" fill="#ffffff"/>
                 </svg>
             </div>
         </section>
 
-        {{-- ─── SCROLLING TICKER ─── --}}
-        <div class="ticker-lkclean py-3 overflow-hidden">
-            <div class="ticker-inner inline-block font-bold text-xs sm:text-sm tracking-wide">
-                <span class="mx-6">👟 Promo Easy Clean Rp 25.000</span>
-                <span class="mx-6">✨ Basic Clean Rp 30.000</span>
-                <span class="mx-6">🔥 Deep Clean Rp 45.000 (Favorit!)</span>
-                <span class="mx-6">💎 Premium Clean Rp 55.000</span>
-                <span class="mx-6">⚡ Express 1 Hari +Rp 15.000</span>
-                <span class="mx-6">🧴 Lem Sepatu Rp 10.000 – Rp 20.000</span>
-                <span class="mx-6">👞 Leather &amp; Suede Treatment +Rp 15.000</span>
-                <span class="mx-6">🛵 Gratis Pickup &amp; Delivery &lt; 2 km (Tanah Sereal, Bogor)</span>
-                {{-- Duplicate for seamless marquee --}}
-                <span class="mx-6">👟 Promo Easy Clean Rp 25.000</span>
-                <span class="mx-6">✨ Basic Clean Rp 30.000</span>
-                <span class="mx-6">🔥 Deep Clean Rp 45.000 (Favorit!)</span>
-                <span class="mx-6">💎 Premium Clean Rp 55.000</span>
-                <span class="mx-6">⚡ Express 1 Hari +Rp 15.000</span>
-                <span class="mx-6">🧴 Lem Sepatu Rp 10.000 – Rp 20.000</span>
-                <span class="mx-6">👞 Leather &amp; Suede Treatment +Rp 15.000</span>
-                <span class="mx-6">🛵 Gratis Pickup &amp; Delivery &lt; 2 km (Tanah Sereal, Bogor)</span>
-            </div>
-        </div>
-
-        {{-- ─── HIGHLIGHT STATS STRIP ─── --}}
-        <section class="bg-sky-soft py-8">
-            <div class="container-lk px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #eff6ff; color: #003b8e;">
-                            <i class='bx bx-purchase-tag'></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Mulai Rp 25rb</p>
-                            <p class="stats-sub text-xs text-gray-500 truncate">Harga Promo Pasang</p>
-                        </div>
-                    </div>
-                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #ecfeff; color: #0891b2;">
-                            <i class='bx bx-time'></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Siap 3 Hari</p>
-                            <p class="stats-sub text-xs text-gray-500 truncate">Express 1 Hari Ada</p>
-                        </div>
-                    </div>
-                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #ecfdf5; color: #059669;">
-                            <i class='bx bx-cycling'></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Gratis Pickup</p>
-                            <p class="stats-sub text-xs text-gray-500 truncate">Jarak &lt; 2 km</p>
-                        </div>
-                    </div>
-                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #fef2f2; color: #dc2626;">
-                            <i class='bx bx-shield-quarter'></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Aman Per Bahan</p>
-                            <p class="stats-sub text-xs text-gray-500 truncate">Canvas, Kulit, Knit</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         {{-- ─── LAYANAN & DAFTAR HARGA ─── --}}
-        <section id="layanan" class="bg-white py-12 sm:py-16 border-y border-gray-100">
+        <section id="layanan" class="bg-white layanan-section-tight border-b border-gray-100">
             <div class="container-lk px-4 sm:px-6 lg:px-8">
-                <div class="reveal-item text-center mb-10 sm:mb-12">
-                    <span class="inline-flex items-center gap-1.5 font-bold tracking-widest uppercase mb-2 px-3 py-1 rounded-full"
-                          style="color: #dc2626; background-color: #fef2f2; border: 1px solid #fecaca; font-size: 10px;">
-                        <i class='bx bxs-discount text-xs'></i> Promo Spesial &bull; Hemat Rp 10.000 / Pasang
-                    </span>
-                    <h2 class="font-montserrat text-2xl sm:text-4xl font-black text-gray-900 mb-3 tracking-tight">
+                <div class="reveal-item text-center mb-5 sm:mb-6">
+                    <h2 class="font-montserrat text-2xl sm:text-4xl font-black text-gray-900 mb-1.5 tracking-tight">
                         Pilih Perawatan Sepatumu
                     </h2>
-                    <p class="text-gray-500 text-xs sm:text-sm max-w-2xl mx-auto">
+                    <p class="layanan-subtitle-1line text-gray-500 text-xs sm:text-sm mx-auto">
                         Harga promo spesial transparan sejak awal. Belum yakin pilih layanan mana? Kirim foto sepatumu via WhatsApp, kami bantu pilihkan yang paling pas.
                     </p>
                 </div>
-
-                @php
-                    $packages = [
-                        [
-                            'name' => 'Easy Clean',
-                            'original_price' => 'Rp 35.000',
-                            'price' => 'Rp 25.000',
-                            'unit' => '/ pasang',
-                            'img' => 'images/lkclean/hero-before-after.webp',
-                            'w' => 720,
-                            'h' => 540,
-                            'desc' => 'Untuk sandal, slip-on, dan flat shoes.',
-                            'features' => ['1x proses cuci menyeluruh', 'Estimasi siap dalam 3 hari'],
-                            'featured' => false,
-                            'badge' => null,
-                        ],
-                        [
-                            'name' => 'Basic Clean',
-                            'original_price' => 'Rp 40.000',
-                            'price' => 'Rp 30.000',
-                            'unit' => '/ pasang',
-                            'img' => 'images/lkclean/svc-basic.webp',
-                            'w' => 640,
-                            'h' => 640,
-                            'desc' => 'Untuk kotoran ringan sampai sedang.',
-                            'features' => ['1–2x cuci upper & midsole', 'Estimasi siap dalam 3 hari'],
-                            'featured' => false,
-                            'badge' => null,
-                        ],
-                        [
-                            'name' => 'Deep Clean',
-                            'original_price' => 'Rp 55.000',
-                            'price' => 'Rp 45.000',
-                            'unit' => '/ pasang',
-                            'img' => 'images/lkclean/svc-deep.webp',
-                            'w' => 640,
-                            'h' => 640,
-                            'desc' => 'Kotoran berat, noda membandel, dan bau.',
-                            'features' => ['3–4x cuci detail menyeluruh', 'Noda & bau hilang tuntas', 'Upper, midsole, outsole & insole'],
-                            'featured' => true,
-                            'badge' => 'Paling Dicari',
-                        ],
-                        [
-                            'name' => 'Premium Clean',
-                            'original_price' => 'Rp 65.000',
-                            'price' => 'Rp 55.000',
-                            'unit' => '/ pasang',
-                            'img' => 'images/lkclean/svc-premium.webp',
-                            'w' => 640,
-                            'h' => 640,
-                            'desc' => 'Extra deep clean untuk sepatu kesayangan.',
-                            'features' => ['Extra deep clean & detailing', 'Anti-bakteri + parfum refresher'],
-                            'featured' => false,
-                            'badge' => 'Terlengkap',
-                        ],
-                    ];
-                @endphp
 
                 {{-- 4 Main Package Cards --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -1046,6 +1269,91 @@
                                     <span class="text-navy-lk font-black">+Rp 15.000</span>
                                 </p>
                                 <p class="text-gray-600 mt-0.5" style="font-size: 11px;">Perawatan khusus bahan kulit &amp; suede.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Kotak Informasi: Barangmu, Tanggung Jawab Kami (4 Kolom) --}}
+                <div class="reveal-item mt-10">
+                    <div class="w-full rounded-3xl p-5 sm:p-7 shadow-xl"
+                         style="background: linear-gradient(135deg, #001f4d 0%, #003b8e 55%, #0369a1 100%); border: 1px solid rgba(103, 232, 249, 0.3);">
+                        <div class="text-center max-w-3xl mx-auto mb-5 sm:mb-6">
+                            <h3 class="hero-policy-title font-montserrat font-black text-base sm:text-xl text-white uppercase tracking-tight leading-tight mb-1.5">
+                                Barangmu, Tanggung Jawab Kami
+                            </h3>
+                            <p class="leading-relaxed text-xs sm:text-sm" style="color: #dbeafe;">
+                                LKClean merupakan layanan perawatan dan cuci sepatu profesional dari LKTech yang dirancang untuk memberikan kemudahan, kenyamanan, dan hasil yang maksimal.
+                            </p>
+                        </div>
+
+                        <div class="policy-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                            {{-- 1. Garansi Cuci Ulang --}}
+                            <div class="policy-card rounded-2xl p-4 text-center flex flex-col items-center"
+                                 style="background-color: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);">
+                                <div class="policy-icon w-10 h-10 rounded-full flex items-center justify-center text-lg mb-2.5 shadow"
+                                     style="background-color: #f59e0b; color: #111827;">
+                                    <i class='bx bx-check-shield'></i>
+                                </div>
+                                <div class="policy-content">
+                                    <h4 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-1 text-xs">
+                                        Garansi Cuci Ulang
+                                    </h4>
+                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 11px;">
+                                        Jika hasilnya kurang memuaskan, kami tangani kembali tanpa biaya tambahan. *S&amp;K berlaku
+                                    </p>
+                                </div>
+                            </div>
+
+                            {{-- 2. Konsultasi Gratis --}}
+                            <div class="policy-card rounded-2xl p-4 text-center flex flex-col items-center"
+                                 style="background-color: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);">
+                                <div class="policy-icon w-10 h-10 rounded-full flex items-center justify-center text-lg mb-2.5 shadow"
+                                     style="background-color: #f59e0b; color: #111827;">
+                                    <i class='bx bx-support'></i>
+                                </div>
+                                <div class="policy-content">
+                                    <h4 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-1 text-xs">
+                                        Konsultasi Gratis
+                                    </h4>
+                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 11px;">
+                                        Dapatkan rekomendasi terbaik dari tim kami agar sepatu dirawat dengan metode paling tepat &amp; aman.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {{-- 3. Gratis Jemput & Antar (< 2 KM) --}}
+                            <div class="policy-card rounded-2xl p-4 text-center flex flex-col items-center"
+                                 style="background-color: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);">
+                                <div class="policy-icon w-10 h-10 rounded-full flex items-center justify-center text-lg mb-2.5 shadow"
+                                     style="background-color: #f59e0b; color: #111827;">
+                                    <i class='bx bx-cycling'></i>
+                                </div>
+                                <div class="policy-content">
+                                    <h4 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-1 text-xs">
+                                        Gratis Jemput &amp; Antar
+                                    </h4>
+                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 11px;">
+                                        Layanan antar jemput gratis hingga radius 2 KM dari workshop LKTech Tanah Sereal, Bogor.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {{-- 4. Jaminan Garansi Layanan --}}
+                            <div class="policy-card rounded-2xl p-4 text-center flex flex-col items-center"
+                                 style="background-color: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);">
+                                <div class="policy-icon w-10 h-10 rounded-full flex items-center justify-center text-lg mb-2.5 shadow"
+                                     style="background-color: #f59e0b; color: #111827;">
+                                    <i class='bx bx-badge-check'></i>
+                                </div>
+                                <div class="policy-content">
+                                    <h4 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-1 text-xs">
+                                        Jaminan Garansi Layanan
+                                    </h4>
+                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 11px;">
+                                        Dikerjakan profesional per bahan dengan standar kualitas LKClean &amp; invoice resmi LKTech.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
