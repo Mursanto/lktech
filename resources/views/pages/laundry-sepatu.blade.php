@@ -358,6 +358,200 @@
             }
         }
 
+        /* Mobile-only Hero & CTA Simplification (desktop untouched) */
+        .hero-top-badge { display: none; }
+        @media (min-width: 768px) {
+            .hero-top-badge { display: inline-flex; }
+        }
+
+        .hero-cta-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            width: 100%;
+            margin-bottom: 0.85rem;
+        }
+        .hero-cta-row a {
+            padding: 0.62rem 0.5rem !important;
+            font-size: clamp(0.68rem, 3.1vw, 0.78rem);
+            white-space: nowrap;
+            justify-content: center;
+            gap: 0.35rem;
+            width: 100%;
+        }
+        @media (min-width: 640px) {
+            .hero-cta-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 0.75rem;
+                margin-bottom: 1rem;
+            }
+            .hero-cta-row a {
+                padding: 0.65rem 1.25rem !important;
+                font-size: 0.875rem;
+                width: auto;
+                gap: 0.5rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-cta-row { justify-content: flex-start; }
+        }
+
+        .hero-features-desktop { display: none; }
+        .hero-features-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            flex: 1;
+            min-width: 0;
+        }
+        .hero-logo-stage {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            width: 100%;
+        }
+        .hero-float-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.46rem 0.65rem;
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(103, 232, 249, 0.28);
+            box-shadow: 0 6px 16px rgba(0, 18, 51, 0.22);
+            backdrop-filter: blur(8px);
+            color: #e0f2fe;
+            font-size: clamp(0.67rem, 2.85vw, 0.76rem);
+            font-weight: 600;
+            line-height: 1.25;
+            animation: floatLogo 3.6s ease-in-out infinite;
+        }
+        .hero-float-pill-d2 { animation-delay: 0.45s; }
+        .hero-float-pill-d3 { animation-delay: 0.9s; }
+
+        @media (max-width: 639px) {
+            .hero-inner {
+                padding-top: 1.15rem;
+                padding-bottom: 4.1rem;
+            }
+            .logo-box-lk {
+                width: 124px;
+                height: 124px;
+                padding: 0.5rem !important;
+                border-radius: 1.25rem !important;
+                border-width: 2.5px;
+                flex-shrink: 0;
+            }
+            .logo-box-lk .badge-hero-red {
+                font-size: 9px !important;
+                padding: 2px 8px !important;
+                top: -9px !important;
+                left: -4px !important;
+            }
+            .logo-box-lk .badge-hero-green {
+                font-size: 9px !important;
+                padding: 2px 8px !important;
+                bottom: -9px !important;
+                left: -4px !important;
+            }
+            .hero-policy-title {
+                font-size: clamp(0.76rem, 3.85vw, 0.95rem) !important;
+                white-space: nowrap;
+                letter-spacing: -0.02em;
+            }
+            .hero-tagline {
+                font-size: clamp(0.55rem, 2.35vw, 0.7rem) !important;
+                letter-spacing: 0.01em !important;
+                white-space: nowrap;
+            }
+            .stats-card {
+                padding: 0.65rem 0.7rem !important;
+                gap: 0.5rem !important;
+            }
+            .stats-icon {
+                width: 2.15rem !important;
+                height: 2.15rem !important;
+                font-size: 1.15rem !important;
+                border-radius: 0.625rem !important;
+            }
+            .stats-title {
+                font-size: clamp(0.72rem, 3.1vw, 0.82rem) !important;
+                line-height: 1.2 !important;
+                white-space: nowrap;
+            }
+            .stats-sub {
+                font-size: clamp(0.62rem, 2.5vw, 0.7rem) !important;
+                line-height: 1.25 !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+            .policy-grid {
+                gap: 0.5rem !important;
+            }
+            .policy-card {
+                flex-direction: row !important;
+                align-items: center !important;
+                text-align: left !important;
+                gap: 0.7rem;
+                padding: 0.6rem 0.75rem !important;
+            }
+            .policy-icon {
+                width: 2.25rem !important;
+                height: 2.25rem !important;
+                margin-bottom: 0 !important;
+                flex-shrink: 0;
+                box-shadow: 0 0 12px rgba(245, 158, 11, 0.32);
+            }
+            .policy-content {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-features-desktop { display: flex; }
+            .hero-features-mobile { display: none; }
+            .hero-logo-stage {
+                justify-content: center;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+        }
+
+        .cta-btn-row {
+            display: grid;
+            grid-template-columns: 1.14fr 0.96fr;
+            gap: 0.5rem;
+            width: 100%;
+        }
+        .cta-btn-row a {
+            padding: 0.65rem 0.45rem !important;
+            font-size: clamp(0.64rem, 2.85vw, 0.78rem) !important;
+            white-space: nowrap;
+            justify-content: center;
+            gap: 0.3rem;
+            width: 100%;
+        }
+        @media (min-width: 640px) {
+            .cta-btn-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                width: auto;
+            }
+            .cta-btn-row a {
+                padding: 0.75rem 1.4rem !important;
+                font-size: 0.875rem !important;
+                width: auto;
+                gap: 0.5rem;
+            }
+        }
+
         /* Bottom CTA */
         .cta-lkclean {
             background: linear-gradient(135deg, #001f4d 0%, #003b8e 50%, #0891b2 100%);
@@ -407,7 +601,7 @@
                     {{-- Kiri: Teks Utama --}}
                     <div class="text-center lg:text-left flex flex-col justify-between py-1">
                         <div>
-                            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3 py-1 rounded-full mb-3 text-xs font-semibold"
+                            <div class="hero-top-badge flex-wrap items-center justify-center lg:justify-start gap-2 px-3 py-1 rounded-full mb-3 text-xs font-semibold"
                                  style="background-color: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #e0f2fe;">
                                 <span class="flex items-center gap-1"><i class='bx bx-check-shield text-sm' style="color: #67e8f9;"></i> Unit Usaha LKTech Indonesia</span>
                                 <span style="color: rgba(255,255,255,0.35);">•</span>
@@ -420,7 +614,7 @@
                                 <span class="text-shimmer-cyan">LKClean Solusinya!</span>
                             </h1>
 
-                            <p class="font-bold text-xs tracking-wide uppercase mb-2" style="color: #67e8f9;">
+                            <p class="hero-tagline font-bold text-xs tracking-wide uppercase mb-2" style="color: #67e8f9;">
                                 Shoes Laundry Be Happy — Bersih, Wangi &amp; Terawat
                             </p>
 
@@ -432,21 +626,21 @@
 
                         <div>
                             {{-- CTA Buttons --}}
-                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-4">
+                            <div class="hero-cta-row">
                                 <a href="https://wa.me/628567354046?text=Halo%20LKClean%20LKTech%2C%20saya%20ingin%20order%20laundry%20sepatu."
                                    target="_blank" rel="noopener"
                                    class="inline-flex items-center justify-center gap-2 py-2.5 px-5 text-white font-bold rounded-xl transition-all shadow-lg text-xs sm:text-sm hover:opacity-95"
-                                   style="background-color: #10b981; padding-top: 0.65rem; padding-bottom: 0.65rem;">
-                                    <i class='bx bxl-whatsapp text-lg'></i> Order via WhatsApp
+                                   style="background-color: #10b981;">
+                                    <i class='bx bxl-whatsapp text-base sm:text-lg'></i> Order via WhatsApp
                                 </a>
                                 <a href="#layanan"
                                    class="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-white font-bold rounded-xl transition-all text-xs sm:text-sm hover:bg-white/25"
-                                   style="background-color: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); padding-top: 0.65rem; padding-bottom: 0.65rem;">
-                                    <i class='bx bx-purchase-tag-alt text-base'></i> Lihat Daftar Harga
+                                   style="background-color: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35);">
+                                    <i class='bx bx-purchase-tag-alt text-sm sm:text-base'></i> Lihat Daftar Harga
                                 </a>
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-center lg:justify-start text-xs font-medium" style="color: #e0f2fe; gap: 14px;">
+                            <div class="hero-features-desktop flex-wrap items-center justify-center lg:justify-start text-xs font-medium" style="color: #e0f2fe; gap: 14px;">
                                 <span class="flex items-center gap-1"><i class='bx bxs-truck text-sm' style="color: #67e8f9;"></i> Gratis Pickup &lt; 2 km</span>
                                 <span class="flex items-center gap-1"><i class='bx bx-time-five text-sm' style="color: #67e8f9;"></i> Reguler 3 Hari / Express 1 Hari</span>
                                 <span class="flex items-center gap-1"><i class='bx bx-qr text-sm' style="color: #67e8f9;"></i> QRIS &amp; Invoice Digital</span>
@@ -454,8 +648,8 @@
                         </div>
                     </div>
 
-                    {{-- Tengah: Logo LKClean --}}
-                    <div class="flex items-center justify-center py-4 lg:py-3">
+                    {{-- Tengah: Logo LKClean (+ Info Melayang di Kanan pada Mobile) --}}
+                    <div class="hero-logo-stage">
                         <div class="relative logo-float bg-white rounded-3xl p-3 shadow-2xl flex items-center justify-center logo-box-lk">
                             <img src="{{ asset('images/lkclean/logo-lkclean.webp') }}"
                                  alt="Logo LKClean Shoes Laundry Be Happy"
@@ -475,6 +669,22 @@
                                 <i class='bx bx-cycling'></i> Gratis Jemput &lt; 2 km
                             </div>
                         </div>
+
+                        {{-- Floating Info Pills (Kanan Logo pada Mobile) --}}
+                        <div class="hero-features-mobile">
+                            <div class="hero-float-pill">
+                                <i class='bx bxs-truck text-sm shrink-0' style="color: #67e8f9;"></i>
+                                <span>Gratis Pickup &lt; 2 km</span>
+                            </div>
+                            <div class="hero-float-pill hero-float-pill-d2">
+                                <i class='bx bx-time-five text-sm shrink-0' style="color: #67e8f9;"></i>
+                                <span>Reguler 3 Hari / Express 1 Hari</span>
+                            </div>
+                            <div class="hero-float-pill hero-float-pill-d3">
+                                <i class='bx bx-qr text-sm shrink-0' style="color: #67e8f9;"></i>
+                                <span>QRIS &amp; Invoice Digital</span>
+                            </div>
+                        </div>
                     </div>
 
                     {{-- Kanan: Tagline & Jaminan Layanan LKClean --}}
@@ -482,7 +692,7 @@
                         <div class="w-full h-full rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col justify-between"
                              style="background-color: rgba(2, 23, 58, 0.55); border: 1px solid rgba(103, 232, 249, 0.25); backdrop-filter: blur(10px);">
                             <div class="mb-3">
-                                <h2 class="font-montserrat font-black text-base sm:text-lg text-white uppercase tracking-tight leading-tight mb-1">
+                                <h2 class="hero-policy-title font-montserrat font-black text-base sm:text-lg text-white uppercase tracking-tight leading-tight mb-1">
                                     Barangmu, Tanggung Jawab Kami
                                 </h2>
                                 <p class="leading-relaxed" style="color: #cbd5e1; font-size: 11px;">
@@ -490,65 +700,73 @@
                                 </p>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="policy-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {{-- 1. Garansi Cuci Ulang --}}
-                                <div class="rounded-xl p-3 text-center flex flex-col items-center"
+                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
                                      style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
+                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
                                          style="background-color: #f59e0b; color: #111827;">
                                         <i class='bx bx-check-shield'></i>
                                     </div>
-                                    <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                        Garansi Cuci Ulang
-                                    </h3>
-                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                        Jika hasilnya kurang memuaskan, kami tangani kembali tanpa biaya tambahan. *S&amp;K berlaku
-                                    </p>
+                                    <div class="policy-content">
+                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
+                                            Garansi Cuci Ulang
+                                        </h3>
+                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
+                                            Jika hasilnya kurang memuaskan, kami tangani kembali tanpa biaya tambahan. *S&amp;K berlaku
+                                        </p>
+                                    </div>
                                 </div>
 
                                 {{-- 2. Konsultasi Gratis --}}
-                                <div class="rounded-xl p-3 text-center flex flex-col items-center"
+                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
                                      style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
+                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
                                          style="background-color: #f59e0b; color: #111827;">
                                         <i class='bx bx-support'></i>
                                     </div>
-                                    <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                        Konsultasi Gratis
-                                    </h3>
-                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                        Dapatkan rekomendasi terbaik dari tim kami agar sepatu dirawat dengan metode paling tepat &amp; aman.
-                                    </p>
+                                    <div class="policy-content">
+                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
+                                            Konsultasi Gratis
+                                        </h3>
+                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
+                                            Dapatkan rekomendasi terbaik dari tim kami agar sepatu dirawat dengan metode paling tepat &amp; aman.
+                                        </p>
+                                    </div>
                                 </div>
 
                                 {{-- 3. Gratis Jemput & Antar (< 2 KM) --}}
-                                <div class="rounded-xl p-3 text-center flex flex-col items-center"
+                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
                                      style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
+                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
                                          style="background-color: #f59e0b; color: #111827;">
                                         <i class='bx bx-cycling'></i>
                                     </div>
-                                    <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                        Gratis Jemput &amp; Antar
-                                    </h3>
-                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                        Layanan antar jemput gratis hingga radius 2 KM dari workshop LKTech Tanah Sereal, Bogor.
-                                    </p>
+                                    <div class="policy-content">
+                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
+                                            Gratis Jemput &amp; Antar
+                                        </h3>
+                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
+                                            Layanan antar jemput gratis hingga radius 2 KM dari workshop LKTech Tanah Sereal, Bogor.
+                                        </p>
+                                    </div>
                                 </div>
 
                                 {{-- 4. Jaminan Garansi Layanan --}}
-                                <div class="rounded-xl p-3 text-center flex flex-col items-center"
+                                <div class="policy-card rounded-xl p-3 text-center flex flex-col items-center"
                                      style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
+                                    <div class="policy-icon w-8 h-8 rounded-full flex items-center justify-center text-base mb-1.5 shadow"
                                          style="background-color: #f59e0b; color: #111827;">
                                         <i class='bx bx-badge-check'></i>
                                     </div>
-                                    <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
-                                        Jaminan Garansi Layanan
-                                    </h3>
-                                    <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
-                                        Dikerjakan profesional per bahan dengan standar kualitas LKClean &amp; invoice resmi LKTech.
-                                    </p>
+                                    <div class="policy-content">
+                                        <h3 class="font-montserrat font-extrabold text-white uppercase tracking-wide mb-0.5" style="font-size: 11px;">
+                                            Jaminan Garansi Layanan
+                                        </h3>
+                                        <p class="leading-snug" style="color: #e2e8f0; font-size: 10.5px;">
+                                            Dikerjakan profesional per bahan dengan standar kualitas LKClean &amp; invoice resmi LKTech.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -592,40 +810,40 @@
         <section class="bg-sky-soft py-8">
             <div class="container-lk px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #eff6ff; color: #003b8e;">
+                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
+                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #eff6ff; color: #003b8e;">
                             <i class='bx bx-purchase-tag'></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Mulai Rp 25rb</p>
-                            <p class="text-xs text-gray-500 truncate">Harga Promo Pasang</p>
+                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Mulai Rp 25rb</p>
+                            <p class="stats-sub text-xs text-gray-500 truncate">Harga Promo Pasang</p>
                         </div>
                     </div>
-                    <div class="reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #ecfeff; color: #0891b2;">
+                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
+                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #ecfeff; color: #0891b2;">
                             <i class='bx bx-time'></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Siap 3 Hari</p>
-                            <p class="text-xs text-gray-500 truncate">Express 1 Hari Ada</p>
+                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Siap 3 Hari</p>
+                            <p class="stats-sub text-xs text-gray-500 truncate">Express 1 Hari Ada</p>
                         </div>
                     </div>
-                    <div class="reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #ecfdf5; color: #059669;">
+                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
+                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #ecfdf5; color: #059669;">
                             <i class='bx bx-cycling'></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Gratis Pickup</p>
-                            <p class="text-xs text-gray-500 truncate">Jarak &lt; 2 km</p>
+                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Gratis Pickup</p>
+                            <p class="stats-sub text-xs text-gray-500 truncate">Jarak &lt; 2 km</p>
                         </div>
                     </div>
-                    <div class="reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #fef2f2; color: #dc2626;">
+                    <div class="stats-card reveal-item lk-card-hover bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-soft flex items-center gap-3">
+                        <div class="stats-icon w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: #fef2f2; color: #dc2626;">
                             <i class='bx bx-shield-quarter'></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Aman Per Bahan</p>
-                            <p class="text-xs text-gray-500 truncate">Canvas, Kulit, Knit</p>
+                            <p class="stats-title font-extrabold text-gray-900 text-sm sm:text-base leading-tight">Aman Per Bahan</p>
+                            <p class="stats-sub text-xs text-gray-500 truncate">Canvas, Kulit, Knit</p>
                         </div>
                     </div>
                 </div>
@@ -1074,17 +1292,17 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-3">
+                        <div class="cta-btn-row">
                             <a href="https://wa.me/628567354046?text=Halo%20LKClean%20LKTech%2C%20saya%20mau%20order%20laundry%20sepatu."
                                target="_blank" rel="noopener"
                                class="inline-flex items-center gap-2 px-6 py-3 text-white font-bold rounded-xl shadow-lg transition-all text-xs sm:text-sm hover:opacity-95"
                                style="background-color: #10b981;">
-                                <i class='bx bxl-whatsapp text-xl'></i> Chat WhatsApp Sekarang
+                                <i class='bx bxl-whatsapp text-base sm:text-xl'></i> Chat WhatsApp Sekarang
                             </a>
                             <a href="https://maps.google.com/?q=LKtech+TN+SEREAL+Tanah+Sereal+Bogor"
                                target="_blank" rel="noopener"
                                class="inline-flex items-center gap-2 px-5 py-3 bg-white text-navy-lk font-bold rounded-xl shadow transition-all text-xs sm:text-sm hover:bg-gray-100">
-                                <i class='bx bx-navigation text-lg' style="color: #ef4444;"></i> Petunjuk Arah Maps
+                                <i class='bx bx-navigation text-base sm:text-lg' style="color: #ef4444;"></i> Petunjuk Arah Maps
                             </a>
                         </div>
                     </div>
