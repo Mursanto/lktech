@@ -171,6 +171,11 @@ Route::view('/jasa-furniture', 'pages.jasa-furniture')->name('jasa-furniture');
 Route::view('/martabak-jawara', 'pages.martabak-jawara')->name('martabak-jawara');
 Route::view('/laundry-sepatu', 'pages.laundry-sepatu')->name('laundry-sepatu');
 Route::redirect('/lkclean', '/laundry-sepatu', 301);
+Route::post('/laundry-sepatu/checkout', [App\Http\Controllers\LkcleanOrderController::class, 'processCheckout'])->name('lkclean.checkout.process');
+Route::get('/laundry-sepatu/pembayaran/{order_code}', [App\Http\Controllers\LkcleanOrderController::class, 'showPayment'])->name('lkclean.payment');
+Route::get('/laundry-sepatu/pembayaran/{order_code}/status', [App\Http\Controllers\LkcleanOrderController::class, 'checkStatus'])->name('lkclean.payment.status');
+Route::patch('/laundry-sepatu/pembayaran/{order_code}/cancel', [App\Http\Controllers\LkcleanOrderController::class, 'cancelPayment'])->name('lkclean.payment.cancel');
+Route::get('/laundry-sepatu/invoice/{order_code}', [App\Http\Controllers\LkcleanOrderController::class, 'downloadInvoice'])->name('lkclean.invoice');
 Route::view('/layanan/limbah-elektronik', 'pages.limbah-elektronik')->name('limbah-elektronik');
 Route::redirect('/bintang-scrap', '/layanan/limbah-elektronik', 301);
 Route::view('/hijas-indonesia', 'pages.hijas-indonesia')->name('hijas-indonesia');
@@ -334,6 +339,13 @@ Route::middleware(['auth', 'role:Admin|Staff'])->group(function () {
     Route::patch('/rentals/{rental}/cancel', [RentalController::class, 'cancel'])->name('rentals.cancel');
     Route::post('/rentals/{rental}/resend-invoice', [RentalController::class, 'resendInvoice'])->name('rentals.resend_invoice');
     Route::resource('rentals', RentalController::class)->except(['index', 'show']);
+
+    // LKClean Laundry Sepatu Admin Orders
+    Route::get('/lkclean-orders', [App\Http\Controllers\LkcleanOrderController::class, 'adminIndex'])->name('lkclean-admin.index');
+    Route::post('/lkclean-orders/{order}/mark-paid', [App\Http\Controllers\LkcleanOrderController::class, 'markPaid'])->name('lkclean-admin.mark-paid');
+    Route::patch('/lkclean-orders/{order}/delivery-fee', [App\Http\Controllers\LkcleanOrderController::class, 'updateDeliveryFee'])->name('lkclean-admin.delivery-fee');
+    Route::post('/lkclean-orders/{order}/resend-invoice', [App\Http\Controllers\LkcleanOrderController::class, 'resendInvoice'])->name('lkclean-admin.resend-invoice');
+    Route::patch('/lkclean-orders/{order}/cancel', [App\Http\Controllers\LkcleanOrderController::class, 'adminCancel'])->name('lkclean-admin.cancel');
 });
 
 // 3. AKSES SERVIS (Admin & Teknisi & Staff) - Bisa Modify

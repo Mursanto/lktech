@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>LKClean – Jasa Cuci &amp; Laundry Sepatu Bogor (Tanah Sereal) | LKTech</title>
     <meta name="description" content="LKClean Shoes Laundry by LKTech Tanah Sereal Bogor – Jasa cuci sepatu profesional (Easy Clean, Basic Clean, Deep Clean, Premium Clean), reglue, dan perawatan kulit & suede. Gratis pickup & delivery < 2 km.">
     <meta name="keywords" content="laundry sepatu bogor, cuci sepatu bogor, LKClean, cuci sepatu tanah sereal, laundry sepatu murah bogor, deep clean sepatu bogor, perawatan suede bogor, reglue sepatu bogor, cuci sepatu antar jemput bogor, LKTech">
@@ -302,6 +303,26 @@
         .btn-pkg-featured:hover {
             background-color: #ecfeff;
             transform: translateY(-1px);
+        }
+        .pkg-cta-2col {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+            width: 100%;
+        }
+        .pkg-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.65rem 0.45rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 0.76rem;
+            line-height: 1.2;
+            white-space: nowrap;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.25s ease;
+            cursor: pointer;
         }
 
         /* Addon Cards */
@@ -1199,12 +1220,19 @@
                                 @endforeach
                             </ul>
 
-                            <a href="https://wa.me/628567354046?text={{ urlencode('Halo LKClean LKTech, saya ingin pilih layanan ' . $pkg['name'] . ' (Harga Promo ' . $pkg['price'] . '/pasang).') }}"
-                               target="_blank" rel="noopener"
-                               class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-center flex items-center justify-center gap-1.5 {{ $pkg['featured'] ? 'btn-pkg-featured' : 'btn-pkg-normal' }}"
-                               style="padding-top: 0.65rem; padding-bottom: 0.65rem;">
-                                <i class='bx bxl-whatsapp text-base'></i> Pilih {{ $pkg['name'] }}
-                            </a>
+                            <div class="pkg-cta-2col">
+                                <a href="https://wa.me/628567354046?text={{ urlencode('Halo LKClean LKTech, saya ingin pilih layanan ' . $pkg['name'] . ' (Harga Promo ' . $pkg['price'] . '/pasang).') }}"
+                                   target="_blank" rel="noopener"
+                                   class="pkg-cta-btn shadow-sm hover:opacity-95"
+                                   style="background-color: #10b981; color: #ffffff;">
+                                    <i class='bx bxl-whatsapp text-base'></i> WhatsApp
+                                </a>
+                                <button type="button"
+                                        @click="window.dispatchEvent(new CustomEvent('lkclean-open-checkout', { detail: { name: '{{ $pkg['name'] }}', price: {{ (int) preg_replace('/[^0-9]/', '', $pkg['price']) }} } }))"
+                                        class="pkg-cta-btn shadow-sm {{ $pkg['featured'] ? 'btn-pkg-featured' : 'btn-pkg-normal' }}">
+                                    <i class='bx bx-qr-scan text-base'></i> Pembayaran
+                                </button>
+                            </div>
                         </div>
                     </article>
                     @endforeach
@@ -1615,36 +1643,134 @@
                         </div>
                     </div>
 
-                    {{-- Kalkulator Estimasi & Order Cepat --}}
-                    <div x-data="{
-                            pkgName: 'Deep Clean',
-                            pkgPrice: 50000,
-                            qty: 1,
-                            express: false,
-                            leather: false,
+                    {{-- Kalkulator Estimasi & Order Cepat (Mendukung Multi-Paket untuk Bahan Berbeda) --}}
+                    <div @lkclean-open-checkout.window="quickOpenCheckout($event.detail)"
+                         x-data="{
+                            items: [{ pkgName: 'Deep Clean', pkgPrice: 50000, qty: 1, express: false, leather: false }],
+                            activeIdx: 0,
                             delivery: 'Antar Sendiri ke Workshop (Gratis)',
+                            deliveryKm: 2,
+                            showCheckoutModal: false,
+                            isSubmitting: false,
+                            checkoutError: '',
+                            customerName: '',
+                            customerPhone: '',
+                            customerEmail: '',
+                            customerAddress: '',
+                            customerNotes: '',
+                            quickOpenCheckout(detail) {
+                                if (detail && detail.name && detail.price) {
+                                    this.items = [{ pkgName: detail.name, pkgPrice: Number(detail.price), qty: 1, express: false, leather: false }];
+                                    this.activeIdx = 0;
+                                }
+                                this.checkoutError = '';
+                                this.showCheckoutModal = true;
+                            },
+                            get activeItem() {
+                                return this.items[this.activeIdx] || this.items[0];
+                            },
+                            get isPaidDelivery() {
+                                return this.delivery.includes('> 2 km');
+                            },
+                            get deliveryFee() {
+                                return this.isPaidDelivery ? (Math.max(0, Number(this.deliveryKm || 1) - 1) * 10000) : 0;
+                            },
+                            selectPkg(name, price) {
+                                this.activeItem.pkgName = name;
+                                this.activeItem.pkgPrice = price;
+                            },
+                            addAnotherItem() {
+                                this.items.push({ pkgName: 'Basic Clean', pkgPrice: 35000, qty: 1, express: false, leather: false });
+                                this.activeIdx = this.items.length - 1;
+                            },
+                            removeItem(idx) {
+                                if (this.items.length <= 1) return;
+                                this.items.splice(idx, 1);
+                                if (this.activeIdx >= this.items.length) {
+                                    this.activeIdx = this.items.length - 1;
+                                }
+                            },
+                            itemSubtotal(it) {
+                                return (it.pkgPrice + (it.express ? 15000 : 0) + (it.leather ? 15000 : 0)) * it.qty;
+                            },
+                            get totalPairs() {
+                                return this.items.reduce((sum, it) => sum + Number(it.qty || 1), 0);
+                            },
+                            get servicesSubtotal() {
+                                return this.items.reduce((sum, it) => sum + this.itemSubtotal(it), 0);
+                            },
                             get total() {
-                                let perPair = this.pkgPrice + (this.express ? 15000 : 0) + (this.leather ? 15000 : 0);
-                                return perPair * this.qty;
+                                return this.servicesSubtotal + this.deliveryFee;
                             },
                             get savings() {
-                                return 10000 * this.qty;
+                                return 10000 * this.totalPairs;
                             },
                             formatRp(val) {
                                 return 'Rp ' + val.toLocaleString('id-ID');
                             },
+                            get deliverySummaryText() {
+                                return this.isPaidDelivery
+                                    ? ('Pickup & Delivery > 2 km (' + this.deliveryKm + ' km = ' + this.formatRp(this.deliveryFee) + ')')
+                                    : this.delivery;
+                            },
                             get waUrl() {
-                                let addons = [];
-                                if (this.express) addons.push('Express 1 Hari (+Rp 15.000/psg)');
-                                if (this.leather) addons.push('Leather & Suede Treatment (+Rp 15.000/psg)');
-                                let addonText = addons.length ? addons.join(', ') : 'Tidak ada';
+                                let lines = this.items.map((it, idx) => {
+                                    let addons = [];
+                                    if (it.express) addons.push('Express 1 Hari');
+                                    if (it.leather) addons.push('Leather & Suede');
+                                    let addonText = addons.length ? ' + ' + addons.join(' & ') : '';
+                                    return (idx + 1) + '. ' + it.pkgName + ' (' + it.qty + ' psg' + addonText + ') = ' + this.formatRp(this.itemSubtotal(it));
+                                });
                                 let msg = 'Halo LKClean LKTech, saya ingin order laundry sepatu:\n'
-                                    + '• Paket: ' + this.pkgName + ' (Promo ' + this.formatRp(this.pkgPrice) + '/pasang)\n'
-                                    + '• Jumlah: ' + this.qty + ' pasang\n'
-                                    + '• Tambahan: ' + addonText + '\n'
-                                    + '• Pengantaran: ' + this.delivery + '\n'
-                                    + '• Estimasi Biaya Cuci: ' + this.formatRp(this.total);
+                                    + lines.join('\n') + '\n'
+                                    + '• Total Sepatu: ' + this.totalPairs + ' pasang\n'
+                                    + '• Pengantaran: ' + this.deliverySummaryText + '\n'
+                                    + '• Total Biaya: ' + this.formatRp(this.total);
                                 return 'https://wa.me/628567354046?text=' + encodeURIComponent(msg);
+                            },
+                            async submitCheckout() {
+                                this.checkoutError = '';
+                                if (!this.customerName.trim() || !this.customerPhone.trim()) {
+                                    this.checkoutError = 'Nama lengkap dan Nomor WhatsApp wajib diisi.';
+                                    return;
+                                }
+                                this.isSubmitting = true;
+                                try {
+                                    const token = document.querySelector('meta[name=csrf-token]')?.getAttribute('content') || '';
+                                    const res = await fetch('{{ route('lkclean.checkout.process') }}', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'Accept': 'application/json',
+                                            'X-CSRF-TOKEN': token
+                                        },
+                                        body: JSON.stringify({
+                                            customer_name: this.customerName,
+                                            customer_phone: this.customerPhone,
+                                            customer_email: this.customerEmail || null,
+                                            customer_address: this.customerAddress || null,
+                                            items: this.items.map(it => ({
+                                                package_name: it.pkgName,
+                                                quantity: it.qty,
+                                                express_addon: !!it.express,
+                                                leather_addon: !!it.leather
+                                            })),
+                                            delivery_option: this.delivery,
+                                            delivery_distance_km: this.isPaidDelivery ? Math.max(1, Number(this.deliveryKm || 1)) : 0,
+                                            notes: this.customerNotes || null
+                                        })
+                                    });
+                                    const data = await res.json();
+                                    if (!res.ok) {
+                                        this.checkoutError = data.message || (data.errors ? Object.values(data.errors).flat()[0] : 'Gagal memproses pesanan.');
+                                        return;
+                                    }
+                                    window.location.href = data.redirect_url;
+                                } catch (e) {
+                                    this.checkoutError = 'Terjadi kesalahan jaringan. Silakan coba lagi.';
+                                } finally {
+                                    this.isSubmitting = false;
+                                }
                             }
                         }"
                         class="reveal-item rounded-3xl bg-white text-gray-800 shadow-2xl p-5 sm:p-6 border border-blue-100">
@@ -1658,33 +1784,75 @@
                             </div>
                         </div>
 
+                        {{-- Daftar Paket Dipilih (muncul saat pilih > 1 jenis paket/sepatu berbeda) --}}
+                        <div x-show="items.length > 1" x-cloak class="mb-4 bg-sky-soft border border-blue-100 rounded-2xl p-3 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-extrabold text-navy-lk uppercase tracking-wider px-1 mb-1">
+                                <span>Daftar Sepatu / Paket (<span x-text="items.length"></span> Grup &bull; <span x-text="totalPairs"></span> Pasang)</span>
+                                <button type="button" @click="addAnotherItem()" class="text-cyan-700 hover:underline cursor-pointer">+ Tambah</button>
+                            </div>
+                            <template x-for="(it, idx) in items" :key="idx">
+                                <div @click="activeIdx = idx"
+                                     :style="activeIdx === idx ? 'background-color:#ffffff;border-color:#003b8e;box-shadow:0 2px 8px rgba(0,59,142,0.12);' : 'background-color:rgba(255,255,255,0.65);border-color:#dbeafe;'"
+                                     class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs cursor-pointer transition-all">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-bold text-gray-900 truncate">
+                                            <span class="text-navy-lk" x-text="'#' + (idx + 1) + ' '"></span>
+                                            <span x-text="it.pkgName"></span>
+                                            <span class="text-gray-500 font-semibold" x-text="' × ' + it.qty + ' psg'"></span>
+                                        </div>
+                                        <div class="text-[10px] text-cyan-700 font-semibold" x-show="it.express || it.leather">
+                                            <span x-show="it.express">+ Express 1 Hari</span>
+                                            <span x-show="it.express && it.leather"> &bull; </span>
+                                            <span x-show="it.leather">+ Leather &amp; Suede</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span class="font-extrabold text-navy-lk" x-text="formatRp(itemSubtotal(it))"></span>
+                                        <button type="button" @click.stop="removeItem(idx)" title="Hapus item"
+                                                class="w-6 h-6 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 flex items-center justify-center cursor-pointer">
+                                            <i class='bx bx-trash text-xs'></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
                         {{-- Pilih Paket --}}
                         <div class="mb-4">
-                            <label class="block font-bold text-gray-600 uppercase tracking-wider mb-1.5" style="font-size: 11px;">1. Pilih Paket Perawatan</label>
+                            <div class="flex items-center justify-between mb-1.5 gap-2">
+                                <label class="block font-bold text-gray-600 uppercase tracking-wider" style="font-size: 11px;">
+                                    1. Pilih Paket Perawatan
+                                    <span x-show="items.length > 1" class="text-navy-lk" x-text="'(Grup #' + (activeIdx + 1) + ')'"></span>
+                                </label>
+                                <button type="button" @click="addAnotherItem()"
+                                        class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer whitespace-nowrap">
+                                    <i class='bx bx-plus-circle text-sm'></i> Tambah Paket Lain
+                                </button>
+                            </div>
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" @click="pkgName = 'Easy Clean'; pkgPrice = 30000"
-                                        :style="pkgName === 'Easy Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
+                                <button type="button" @click="selectPkg('Easy Clean', 30000)"
+                                        :style="activeItem.pkgName === 'Easy Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
                                         class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
                                     <span class="block text-xs font-bold">Easy Clean</span>
                                     <span class="block line-through opacity-60" style="font-size: 10px;">Rp 40.000</span>
                                     <span class="block font-bold" style="font-size: 11px;">Rp 30.000 / psg</span>
                                 </button>
-                                <button type="button" @click="pkgName = 'Basic Clean'; pkgPrice = 35000"
-                                        :style="pkgName === 'Basic Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
+                                <button type="button" @click="selectPkg('Basic Clean', 35000)"
+                                        :style="activeItem.pkgName === 'Basic Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
                                         class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
                                     <span class="block text-xs font-bold">Basic Clean</span>
                                     <span class="block line-through opacity-60" style="font-size: 10px;">Rp 45.000</span>
                                     <span class="block font-bold" style="font-size: 11px;">Rp 35.000 / psg</span>
                                 </button>
-                                <button type="button" @click="pkgName = 'Deep Clean'; pkgPrice = 50000"
-                                        :style="pkgName === 'Deep Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
+                                <button type="button" @click="selectPkg('Deep Clean', 50000)"
+                                        :style="activeItem.pkgName === 'Deep Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
                                         class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
                                     <span class="block text-xs font-bold">Deep Clean ★</span>
                                     <span class="block line-through opacity-60" style="font-size: 10px;">Rp 60.000</span>
                                     <span class="block font-bold" style="font-size: 11px;">Rp 50.000 / psg</span>
                                 </button>
-                                <button type="button" @click="pkgName = 'Premium Clean'; pkgPrice = 60000"
-                                        :style="pkgName === 'Premium Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
+                                <button type="button" @click="selectPkg('Premium Clean', 60000)"
+                                        :style="activeItem.pkgName === 'Premium Clean' ? 'background-color:#003b8e;color:#ffffff;border-color:#003b8e;' : 'background-color:#f8fafc;color:#1f2937;border-color:#e2e8f0;'"
                                         class="px-3 py-2 rounded-xl border text-left transition-all cursor-pointer">
                                     <span class="block text-xs font-bold">Premium Clean</span>
                                     <span class="block line-through opacity-60" style="font-size: 10px;">Rp 70.000</span>
@@ -1696,11 +1864,13 @@
                         {{-- Jumlah & Tambahan --}}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                             <div>
-                                <label class="block font-bold text-gray-600 uppercase tracking-wider mb-1.5" style="font-size: 11px;">2. Jumlah Pasang</label>
+                                <label class="block font-bold text-gray-600 uppercase tracking-wider mb-1.5" style="font-size: 11px;">
+                                    2. Jumlah Pasang <span x-show="items.length > 1" x-text="'(#' + (activeIdx + 1) + ')'"></span>
+                                </label>
                                 <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-gray-50 w-full">
-                                    <button type="button" @click="if(qty > 1) qty--" class="px-4 py-2 font-black text-gray-700 hover:bg-gray-200 cursor-pointer">-</button>
-                                    <span x-text="qty + ' Pasang'" class="flex-1 text-center text-xs font-extrabold text-gray-900"></span>
-                                    <button type="button" @click="qty++" class="px-4 py-2 font-black text-gray-700 hover:bg-gray-200 cursor-pointer">+</button>
+                                    <button type="button" @click="if(activeItem.qty > 1) activeItem.qty--" class="px-4 py-2 font-black text-gray-700 hover:bg-gray-200 cursor-pointer">-</button>
+                                    <span x-text="activeItem.qty + ' Pasang'" class="flex-1 text-center text-xs font-extrabold text-gray-900"></span>
+                                    <button type="button" @click="activeItem.qty++" class="px-4 py-2 font-black text-gray-700 hover:bg-gray-200 cursor-pointer">+</button>
                                 </div>
                             </div>
                             <div>
@@ -1713,14 +1883,35 @@
                             </div>
                         </div>
 
+                        {{-- Pilih Jarak / Angka Tarif Antar jika > 2 km (Maks 4 km, 1 km = Rp 0) --}}
+                        <div x-show="isPaidDelivery" x-cloak x-transition
+                             class="mb-4 bg-sky-soft border border-blue-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+                            <div>
+                                <p class="text-[11px] font-extrabold text-navy-lk uppercase tracking-wider">Pilih Tarif Transportasi (Maks. 4 km)</p>
+                                <p class="text-[11px] text-gray-600">1 km = Rp 0 &bull; 2–4 km tarif Rp 10.000/km.</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" @click="if(deliveryKm > 1) deliveryKm--"
+                                        class="w-8 h-8 rounded-lg bg-white border border-blue-200 font-black text-navy-lk hover:bg-blue-50 cursor-pointer">-</button>
+                                <select x-model.number="deliveryKm"
+                                        class="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white text-xs font-extrabold text-navy-lk focus:outline-none">
+                                    @for($km = 1; $km <= 4; $km++)
+                                        <option value="{{ $km }}">{{ $km }} km (Rp {{ number_format(($km - 1) * 10000, 0, ',', '.') }})</option>
+                                    @endfor
+                                </select>
+                                <button type="button" @click="if(deliveryKm < 4) deliveryKm++"
+                                        class="w-8 h-8 rounded-lg bg-white border border-blue-200 font-black text-navy-lk hover:bg-blue-50 cursor-pointer">+</button>
+                            </div>
+                        </div>
+
                         {{-- Add-ons --}}
-                        <div class="flex flex-wrap gap-2 mb-4 text-xs">
+                        <div class="flex flex-wrap items-center gap-2 mb-4 text-xs">
                             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200">
-                                <input type="checkbox" x-model="express" class="rounded text-blue-600">
+                                <input type="checkbox" x-model="activeItem.express" class="rounded text-blue-600">
                                 <span class="font-semibold text-gray-700">Express 1 Hari (+Rp 15rb)</span>
                             </label>
                             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200">
-                                <input type="checkbox" x-model="leather" class="rounded text-blue-600">
+                                <input type="checkbox" x-model="activeItem.leather" class="rounded text-blue-600">
                                 <span class="font-semibold text-gray-700">Leather &amp; Suede (+Rp 15rb)</span>
                             </label>
                         </div>
@@ -1729,16 +1920,135 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-gray-100">
                             <div>
                                 <div class="flex items-center gap-1.5">
-                                    <p class="font-bold text-gray-500 uppercase" style="font-size: 10px;">Estimasi Biaya Cuci</p>
+                                    <p class="font-bold text-gray-500 uppercase" style="font-size: 10px;">
+                                        Estimasi (<span x-text="totalPairs"></span> Pasang)
+                                    </p>
                                     <span x-text="'Hemat ' + formatRp(savings)" class="font-extrabold px-1.5 py-0.5 rounded-full" style="font-size: 9px; background-color: #fee2e2; color: #dc2626;"></span>
                                 </div>
                                 <p x-text="formatRp(total)" class="font-montserrat font-black text-xl sm:text-2xl" style="color: #003b8e;"></p>
+                                <p x-show="deliveryFee > 0" x-cloak class="text-[11px] font-semibold text-cyan-700"
+                                   x-text="'Termasuk antar ' + formatRp(deliveryFee) + ' (' + deliveryKm + ' km)'"></p>
                             </div>
-                            <a :href="waUrl" target="_blank" rel="noopener"
-                               class="inline-flex items-center gap-2 px-5 py-3 text-white font-bold rounded-xl shadow-md transition-all text-xs sm:text-sm hover:opacity-95"
-                               style="background-color: #10b981;">
-                                <i class='bx bxl-whatsapp text-lg'></i> Pesan Sekarang
-                            </a>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <a :href="waUrl" target="_blank" rel="noopener"
+                                   class="inline-flex items-center gap-1.5 px-4 py-3 text-white font-bold rounded-xl shadow-md transition-all text-xs sm:text-sm hover:opacity-95"
+                                   style="background-color: #10b981;">
+                                    <i class='bx bxl-whatsapp text-lg'></i> Pesan Sekarang
+                                </a>
+                                <button type="button" @click="showCheckoutModal = true"
+                                        class="inline-flex items-center gap-1.5 px-4 py-3 text-white font-bold rounded-xl shadow-md transition-all text-xs sm:text-sm hover:opacity-95 cursor-pointer"
+                                        style="background: linear-gradient(135deg, #003b8e 0%, #0284c7 100%);">
+                                    <i class='bx bx-qr-scan text-lg'></i> Pembayaran
+                                </button>
+                            </div>
+                        </div>
+
+                        {{-- Modal Form Data Pelanggan -> Pembayaran QRIS LKTech --}}
+                        <div x-show="showCheckoutModal" x-cloak @click.self="showCheckoutModal = false"
+                             @keydown.escape.window="showCheckoutModal = false"
+                             class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+                            <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-blue-100 relative max-h-[92vh] overflow-y-auto" @click.stop>
+                                <div class="flex items-start justify-between gap-3 mb-4">
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-700">Checkout QRIS LKTech</span>
+                                        <h4 class="font-montserrat font-black text-lg text-navy-lk leading-tight">Data Pelanggan &amp; Invoice</h4>
+                                    </div>
+                                    <button type="button" @click="showCheckoutModal = false" aria-label="Tutup modal"
+                                            class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 hover:bg-red-50 hover:text-red-600 flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                                        <i class='bx bx-x text-xl'></i>
+                                    </button>
+                                </div>
+
+                                {{-- Ringkasan Multi-Paket & Kontrol Cepat Sesuai Paket --}}
+                                <div class="bg-sky-soft border border-sky-soft rounded-2xl p-3.5 mb-4 text-xs space-y-2">
+                                    <template x-for="(it, idx) in items" :key="idx">
+                                        <div class="space-y-1.5 pb-1.5 border-b border-blue-100/70">
+                                            <div class="flex items-center justify-between gap-2 text-gray-800">
+                                                <div>
+                                                    <span class="font-bold" x-text="it.pkgName + ' × ' + it.qty + ' psg'"></span>
+                                                    <span class="text-[10px] text-cyan-700 font-semibold" x-show="it.express || it.leather">
+                                                        (<span x-show="it.express">Express</span><span x-show="it.express && it.leather">, </span><span x-show="it.leather">Leather/Suede</span>)
+                                                    </span>
+                                                </div>
+                                                <div class="flex items-center gap-1.5 shrink-0">
+                                                    <button type="button" @click="if(it.qty > 1) it.qty--" class="w-5 h-5 rounded bg-white border border-blue-200 font-bold text-navy-lk cursor-pointer">-</button>
+                                                    <button type="button" @click="it.qty++" class="w-5 h-5 rounded bg-white border border-blue-200 font-bold text-navy-lk cursor-pointer">+</button>
+                                                    <span class="font-bold text-gray-900 ml-1" x-text="formatRp(itemSubtotal(it))"></span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap gap-2 text-[11px]" x-show="items.length === 1">
+                                                <label class="inline-flex items-center gap-1 cursor-pointer select-none">
+                                                    <input type="checkbox" x-model="it.express" class="rounded text-blue-600">
+                                                    <span class="font-semibold text-gray-700">Express (+15rb)</span>
+                                                </label>
+                                                <label class="inline-flex items-center gap-1 cursor-pointer select-none">
+                                                    <input type="checkbox" x-model="it.leather" class="rounded text-blue-600">
+                                                    <span class="font-semibold text-gray-700">Leather/Suede (+15rb)</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <div class="space-y-1.5">
+                                        <select x-model="delivery" class="w-full px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white text-[11px] font-semibold text-gray-800 focus:outline-none">
+                                            <option value="Antar Sendiri ke Workshop (Gratis)">Antar Sendiri ke Workshop (Gratis)</option>
+                                            <option value="Pickup & Delivery < 2 km (Gratis)">Pickup &amp; Delivery &lt; 2 km (Gratis)</option>
+                                            <option value="Pickup & Delivery > 2 km (Rp 10.000/km)">Pickup &amp; Delivery &gt; 2 km (Rp 10.000/km)</option>
+                                        </select>
+                                        <div x-show="isPaidDelivery" class="flex items-center justify-between gap-2">
+                                            <span class="text-[11px] font-semibold text-gray-700">Jarak Antar (Maks. 4 km):</span>
+                                            <select x-model.number="deliveryKm" class="px-2 py-1 rounded-lg border border-blue-200 bg-white text-[11px] font-bold text-navy-lk">
+                                                @for($km = 1; $km <= 4; $km++)
+                                                    <option value="{{ $km }}">{{ $km }} km (Rp {{ number_format(($km - 1) * 10000, 0, ',', '.') }})</option>
+                                                @endfor
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between font-black text-navy-lk border-t border-blue-100 pt-1.5 text-xs">
+                                        <span>Total (<span x-text="totalPairs"></span> Pasang)</span>
+                                        <span x-text="formatRp(total)"></span>
+                                    </div>
+                                </div>
+
+                                <div x-show="checkoutError" class="mb-3 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-3 py-2 rounded-xl" x-text="checkoutError"></div>
+
+                                <form @submit.prevent="submitCheckout()" class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                                        <input type="text" x-model="customerName" required placeholder="Contoh: Budi Santoso"
+                                               class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Nomor WhatsApp <span class="text-red-500">*</span></label>
+                                        <input type="text" x-model="customerPhone" required placeholder="Contoh: 085612345678"
+                                               class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Email <span class="text-gray-400 font-normal">(Opsional — untuk kirim PDF Invoice)</span></label>
+                                        <input type="email" x-model="customerEmail" placeholder="nama@email.com"
+                                               class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Alamat Penjemputan / Domisili</label>
+                                        <input type="text" x-model="customerAddress" placeholder="Contoh: Villa Mutiara 1 Blok i-18, Bogor"
+                                               class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Catatan Sepatu <span class="text-gray-400 font-normal">(Opsional)</span></label>
+                                        <input type="text" x-model="customerNotes" placeholder="Misal: 1 pasang putih kanvas, 1 pasang running"
+                                               class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+
+                                    <button type="submit" :disabled="isSubmitting"
+                                            class="w-full py-3 rounded-xl text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                                            style="background: linear-gradient(135deg, #003b8e 0%, #0284c7 100%);">
+                                        <i class='bx bx-loader-alt bx-spin text-lg' x-show="isSubmitting"></i>
+                                        <i class='bx bx-qr-scan text-lg' x-show="!isSubmitting"></i>
+                                        <span x-text="isSubmitting ? 'Membuat Pesanan...' : 'Lanjut Pembayaran QRIS LKTech'"></span>
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
